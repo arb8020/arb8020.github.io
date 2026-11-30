@@ -71,3 +71,5 @@ success is literally just doing the unit of work + the social bit. i find person
 i am now the friend calling with ammo about 'hey do this thing with me' and am hoping that the out will be enough to make saying yes easy but the work to do will be hard enough to make sure you get something out of it.
 
 text me ur challenge you're committing to if you'd like to join me!
+
+_inspired by [@aadilpickle](https://x.com/aadilpickle/status/2125781539674062971)._
