@@ -6,6 +6,8 @@ slug: december-writing-day-4
 series: december-writing-2026
 ---
 
+<video controls playsinline preload="metadata" style="width: 100%" src="https://github.com/arb8020/arb8020.github.io/releases/download/media-cregger-elfing/zach-cregger-elfing.mp4"></video>
+
 > "you pretend that you hired a little elf. and he's like this big (gestures with fingers) and he's stupid. he's just like a dumb little elf. and you pretend that you hired him to write your whole movie for you. okay? now here's the thing. he's not gonna do a good job! he's an elf. he's an idiot. okay? but you don't care! you just want him to just get you a draft. once you get a first draft then you can go in and you can be smart and you can fix it up. so you pretend, this is what i actually do, i pretend i am a little elf. my job is not to make it good at all. my job is to write the worst version of whatever scene comes out. just elf it out. if its embarrassing and the dialogue is terrible, i don't care if its got typos, i don't care if it doesnt even really connect to the scene that came before and i know it's not really going to connect to the scene that comes after. that doesn't matter. i'm only paying this elf ten dollars to write this draft so like i get what i pay for, right? but what happens is because i don't care because i'm like totally free to just like let my fingers go faster than my brain. what always happens is something i really love will come into it and i'll go really quick and i'll get to the end of my first draft. and once i get to the end i have learned so much about my story. i have learned so much about like where to go and how to fix it. i've already got all these ideas. and now my second draft is when i actually name the document whatever i want it to be and now all i gotta do is go and clean up what the elf did, you know? and it's no longer this like intimidating boulder up a hill. now i just got to go fix stuff." - zach cregger
 
 
@@ -30,3 +32,6 @@ don't forget there is another person. spill your guts knowing that someone is li
 
 you can only listen or speak. but without both there is no conversation.  
 you can only inhale or exhale. but without both there is no breath. 
+
+
+_clip via [@benjaminluk](https://x.com/benjaminluk/status/2064606727534964762)._
