@@ -19,7 +19,7 @@ i'll find the best idea. otherwise i won't be a good enough researcher.
 
 but doing it later keeps the spark of a possible future from meeting reality. the first paper you read might be less interesting than you expect. you might hate how it feels to be sore and out of breath after a set of pushups. planning tomorrow fills in the details of an identity you want for yourself more generously than reality might. and it might look a lot better from a distance than once you step closer to meet it. 
 
-it's up to you when you'll meet that person, if ever. but if you want to meet it you'll have to get closer to walk a mile in their shoes.
+it's up to you when you'll meet that person, if ever. but if you want to meet them you'll have to get closer to walk a mile in their shoes.
 
 the steps will be uncomfortable. the first run will leave your lungs on fire. but you will have been a runner if just for a moment. if you write a blog post every time inspiration hits, you may only write three in so many years. but three is more than zero. 
 
