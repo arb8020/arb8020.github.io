@@ -6,6 +6,8 @@ slug: december-writing-day-5
 series: december-writing-2026
 ---
 
+_reprise of [never waste a motivated moment](/posts/motivated-moment/) (2023)_
+
 when my coworker at a company retreat said that the quote that changed his life was 'never waste a motivated moment', i just 'got' it before he really needed to explain. 
 
 everyone has felt the motivated moment go to waste. being ready to go to the gym and change your life at 3am, but hitting snooze on the alarm 5 hours later. being struck by that lightning bolt of an idea but not taking the time to jot it down before it escapes you. remembering your friend but not sending the 'hey just thought of you' text. 
