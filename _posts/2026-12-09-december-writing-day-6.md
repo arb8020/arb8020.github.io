@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "i’m a quitter"
+title: "quitting"
 date: 2026-12-09
 slug: december-writing-day-6
 series: december-writing-2026
