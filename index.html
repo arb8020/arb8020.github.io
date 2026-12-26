@@ -86,6 +86,7 @@
 
     <h2>research notes</h2>
     <ul>
+        <li><a href="https://chiraag-leviathan.chiraagbalu.workers.dev/notes/state-spaces/">exploring state spaces</a> (work in progress)</li>
         {% for note in site.research-notes %}
         <li><a href="{{ note.url | relative_url }}">{{ note.title }}</a> ({{ note.date | date: "%Y-%m-%d" }})</li>
         {% endfor %}
