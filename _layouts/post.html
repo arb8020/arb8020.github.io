@@ -7,6 +7,9 @@
     <title>{{ page.title | escape }}{% if page.creator %} · {{ page.creator | escape }}{% endif %} · chiraag balu</title>
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/reader.css' | relative_url }}">
+    {% if page.category == 'song' %}
+    <link rel="stylesheet" href="{{ '/assets/song.css' | relative_url }}">
+    {% endif %}
     {% if content contains '$' or content contains 'math/tex' %}
     <script type="text/x-mathjax-config">
         MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']], processEscapes: true}});
@@ -17,7 +20,9 @@
 </head>
 <body>
     {% capture back %}
-    {% if page.collection == "reviews" %}
+    {% if page.category == "song" %}
+        <a href="{{ '/impressions/' | relative_url }}#{{ page.slug }}">← songs</a>
+    {% elsif page.collection == "reviews" %}
         <a href="{{ '/impressions/' | relative_url }}{% if page.source_url %}#{{ page.slug }}{% endif %}">← impressions</a>
     {% elsif page.collection == "draft-posts" %}
         <a href="{{ '/drafts/' | relative_url }}">← unfinished</a>
@@ -29,12 +34,16 @@
         {{ back }}
         {% if site.preview %}<small class="local">local preview</small>{% endif %}
         {% if page.collection == "posts" or page.collection == "research-notes" %}<time>{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}
-        {% if page.source_url %}<a href="{{ page.source_url | escape }}">source ↗</a>{% endif %}
+        {% if page.source_url and page.category != 'song' %}<a href="{{ page.source_url | escape }}">source ↗</a>{% endif %}
     </header>
 
     <main>
+        {% if page.category == "song" %}
+        {% include song.html song=page detail=true %}
+        {% else %}
         <h1>{{ page.title | escape }}</h1>
         {% if page.creator %}<p class="creator">{{ page.creator | escape }}</p>{% endif %}
+        {% endif %}
         <article{% if page.collection == "reviews" %} class="impression"{% endif %}>{{ content }}</article>
         {% if page.tags.size > 0 and page.collection == "reviews" %}
         <p class="topics">{% for tag in page.tags %}<a href="{{ '/impressions/' | relative_url }}#tag-{{ tag }}">#{{ tag }}</a> {% endfor %}</p>

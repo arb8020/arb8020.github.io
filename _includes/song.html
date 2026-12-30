@@ -1,0 +1,22 @@
+{% assign song = include.song %}
+{% assign store = song.music_url | default: song.source_url %}
+{% assign seconds = song.duration | modulo: 60 | prepend: '0' | slice: -2, 2 %}
+{% capture query %}{{ song.title }} {{ song.creator }}{% endcapture %}
+<div class="song-info">
+    <a href="{{ store | escape }}" aria-label="Listen to {{ song.title | escape }} on Apple Music">
+        <img src="{{ song.artwork | escape }}" alt="" width="100" height="100" {% unless include.detail %}loading="lazy" {% endunless %}referrerpolicy="no-referrer">
+    </a>
+    <div>
+        {% if include.detail %}
+        <h1>{{ song.title | escape }}</h1>
+        {% else %}
+        <h3><a href="{{ song.url | relative_url }}">{{ song.title | escape }}</a></h3>
+        {% endif %}
+        <div class="artist">{{ song.creator | escape }} <small>{{ song.duration | divided_by: 60 }}:{{ seconds }}</small></div>
+        <div class="song-links">
+            <a href="{{ store | escape }}"><img src="{{ '/assets/apple-music.svg' | relative_url }}" alt="Listen on Apple Music" width="103" height="30"></a>
+            <a href="https://genius.com/search?q={{ query | url_encode }}" title="Find lyrics on Genius">find lyrics ↗</a>
+            {% if song.music_url and include.detail %}<a href="{{ song.source_url | escape }}">video ↗</a>{% endif %}
+        </div>
+    </div>
+</div>

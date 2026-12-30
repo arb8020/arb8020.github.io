@@ -3,6 +3,7 @@ layout: review
 title: "Socratic Persuasion"
 creator: "Neel Nanda"
 category: article
+added: 2025-09-06
 source_url: "https://www.neelnanda.io/blog/51-socratic-persuasion"
 tags: [people, charisma]
 ---

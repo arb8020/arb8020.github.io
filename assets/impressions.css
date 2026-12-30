@@ -1,11 +1,13 @@
-main { max-width: 910px; }
-.contents a { display: flex; gap: 12px; align-items: baseline; }
+.collection-heading { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.collection-heading h2 { font: 400 clamp(30px, 3vw, 42px)/1.2 var(--font-title); margin: 0; letter-spacing: -.025em; }
+.collection .shelf-heading h2 { font-size: clamp(24px, 2vw, 28px); }
+.collection .contents a { display: flex; align-items: baseline; gap: 12px; }
 .contents small { font: 11px var(--font-mono); opacity: .8; }
-.manifesto, .more a, .empty a { color: var(--color-accent); }
-.manifesto { font: 14px var(--font-body); }
-.manifesto:hover, .more a:hover, .empty a { text-decoration: underline; text-underline-offset: 3px; }
-.filters { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin: 22px 0 26px; }
-input, select {
+.manifesto, .clear-filters { color: var(--color-accent); font: 14px var(--font-body); }
+.manifesto:hover, .clear-filters:hover { text-decoration: underline; text-underline-offset: 3px; }
+.clear-filters { cursor: pointer; border: none; background: none; padding: 0; margin-bottom: 16px; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin: 20px 0 30px; }
+.filters input, .filters select {
     font: 14px var(--font-body);
     color: var(--color-ink);
     padding: 10px 12px;
@@ -14,80 +16,19 @@ input, select {
     border-radius: 6px;
     min-width: 0;
 }
-select { cursor: pointer; }
-.labels, .kind, .more { color: var(--color-muted); font: 12px var(--font-mono); }
-.labels { display: flex; justify-content: space-between; margin: 0 0 10px; }
-article { position: relative; border-top: 1px solid #dbd5ca; }
-article:last-child { border-bottom: 1px solid #dbd5ca; }
-summary {
-    padding: 16px 75px 16px 0;
-    display: grid;
-    grid-template-columns: 12px minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: baseline;
-    cursor: pointer;
-    list-style: none;
-}
-summary::-webkit-details-marker { display: none; }
-summary::before { content: "+"; font: 17px/1 var(--font-mono); color: var(--color-muted); }
-details[open] summary::before { content: "−"; }
-.item-title {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 3px 12px;
-    font: 400 21px/1.25 var(--font-title);
-    letter-spacing: -.015em;
-    overflow-wrap: anywhere;
-    text-wrap: pretty;
-}
-.item-title span { font: 14px/1.4 var(--font-body); color: var(--color-muted); letter-spacing: 0; }
-summary:hover .item-title, details[open] .item-title { color: var(--color-accent); }
-.source {
-    position: absolute;
-    top: 7px;
-    right: 0;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-content: center;
-    font: 17px var(--font-body);
-    color: var(--color-accent);
-    border-radius: 50%;
-}
-.source:hover { background: var(--color-selected); }
-.notes {
-    margin: 0 50px 28px 26px;
-    max-width: 67ch;
-    font: 16px/1.6 var(--font-body);
-    overflow-wrap: anywhere;
-}
-.thoughts > :first-child { margin-top: 0; }
-.notes p:not(.more) { white-space: pre-line; }
-.notes ul { padding-left: 20px; }
-.notes li + li { margin-top: .45em; }
-.notes a:not(.more a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
-.notes blockquote { border-left: 2px solid var(--color-faint); padding-left: 18px; margin: 1em 0; }
-.notes img { max-width: 100%; }
-.more { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0 0; }
+.filters select { cursor: pointer; }
+.collection:has(.empty:not([hidden])) #shelf-index { display: none; }
 @media (min-width: 821px) {
-    .contents a { justify-content: space-between; width: 8em; }
-    .contents a:first-child { margin-bottom: 16px; }
+    .collection .contents a { justify-content: space-between; width: 8em; }
+    .collection .contents a:first-child { margin-bottom: 16px; }
 }
 @media (max-width: 820px) {
-    :root { scroll-padding-top: 48px; }
-    .contents a { gap: 6px; }
     .contents small { display: none; }
-    .filters { gap: 8px; margin-top: 14px; }
+    .filters { gap: 8px; margin: 14px 0 22px; }
     .filters input, .filters select { font-size: 16px; padding: 10px 8px; }
     .filters select { max-width: 32vw; }
     .manifesto { font-size: 13px; }
-    .notes { margin-inline: 20px 0; }
-    .item-title { display: block; font-size: 19px; }
-    .item-title span { display: block; margin: 3px 0 0; }
-    summary { gap: 8px; padding-right: 48px; }
-    .kind, .labels { font-size: 11px; }
 }
 @media (max-width: 359px) {
-    .shelf-heading { flex-wrap: wrap; gap: 4px 16px; }
+    .collection-heading { flex-wrap: wrap; gap: 4px 16px; }
 }

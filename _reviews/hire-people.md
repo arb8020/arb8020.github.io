@@ -2,6 +2,7 @@
 layout: review
 title: "Hire people who give a shit."
 category: article
+added: 2025-09-06
 source_url: "https://alexw.substack.com/p/hire"
 tags: [leadership, agency]
 ---

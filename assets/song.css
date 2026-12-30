@@ -1,0 +1,47 @@
+.song-info {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+.song-info > a img {
+    display: block;
+    width: 100px;
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 5px;
+    background: var(--color-selected);
+    box-shadow: 0 1px 4px var(--color-shadow);
+}
+.artist { color: var(--color-muted); margin: 5px 0 12px; font: 14px/1.4 var(--font-body); }
+.artist small { font: 11px var(--font-mono); white-space: nowrap; margin-left: 6px; }
+.song-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.song-links a { font: 13px var(--font-body); text-decoration: none; color: var(--color-accent); }
+.song-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.song-links img { display: block; }
+@container (max-width: 420px) {
+    .song-info { gap: 12px; }
+    .song-info > a img { width: 76px; }
+    .song-links { gap: 7px 10px; }
+}
+
+main:has(> .song-info) { container-type: inline-size; }
+main > .song-info { margin-bottom: 30px; gap: 22px; }
+main > .song-info h1 { margin: 0; }
+main > .song-info .artist { font-size: 16px; }
+.impression[data-kind="song"] { container-type: inline-size; }
+.impression .song-info { margin: 0 0 16px; gap: 12px; }
+.impression .song-info > a img { width: 76px; }
+.impression .song-info h3 { font-size: 21px; margin: 0; }
+.impression .artist { margin: 4px 0 10px; font-size: 13px; }
+.impression .song-links { gap: 10px; }
+@container (max-width: 315px) {
+    .impression .song-info { gap: 9px; }
+    .impression .song-info > a img { width: 56px; }
+    .impression .song-links img { width: 89px; height: auto; }
+    .impression .song-links a { font-size: 12px; }
+}
+@container (max-width: 270px) {
+    .impression .prose { padding-inline: 14px; }
+    .impression .song-info h3 { font-size: 19px; }
+}

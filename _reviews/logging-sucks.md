@@ -3,6 +3,7 @@ layout: review
 title: "Logging Sucks"
 creator: "Boris Tane"
 category: article
+added: 2026-08-01
 source_url: "https://loggingsucks.com/"
 tags: [coding, systems]
 ---

@@ -1,68 +1,57 @@
 const search = document.querySelector('input[type="search"]');
-const topics = document.querySelector("select");
-const formats = [...document.querySelectorAll("[data-format]")];
-const entries = [...document.querySelectorAll("article")];
+const topics = document.querySelector(".filters select");
 const empty = document.querySelector(".empty");
-const searchable = entries.map(entry => normalize(
-    entry.querySelector(".item-title").textContent + " " + entry.querySelector(".thoughts").textContent
-));
+const clearFilters = document.querySelector(".clear-filters");
+const searchable = new Map();
 
 function normalize(text) {
     return text.toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");
 }
 
-function filter() {
-    const format = formats.find(link => link.hash === location.hash) || formats[0];
+for (const card of document.querySelectorAll(".card")) {
+    searchable.set(card, normalize(card.textContent));
+}
+
+function filterImpressions() {
     const query = normalize(search.value.trim());
-    for (const link of formats) {
-        if (link === format) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
+    for (const [section, row] of rows) {
+        row.filter(card => (!query || searchable.get(card).includes(query))
+            && (!topics.value || card.dataset.tags.split(" ").includes(topics.value)));
+        const link = links[sections.indexOf(section)];
+        link.hidden = section.hidden;
+        link.querySelector("small").textContent = row.cards.length;
     }
-
-    let count = 0;
-    for (const [index, entry] of entries.entries()) {
-        const { kind, tags } = entry.dataset;
-        entry.hidden = (format.dataset.format && format.dataset.format !== kind)
-            || (topics.value && !tags.split(" ").includes(topics.value))
-            || (query && !searchable[index].includes(query));
-        if (!entry.hidden) count++;
-    }
-    empty.hidden = count > 0;
+    empty.hidden = sections.some(section => !section.hidden);
+    clearFilters.hidden = !query && !topics.value;
+    markSection();
 }
 
-function navigate() {
+function openImpression() {
     const hash = location.hash.slice(1);
-    const entry = entries.find(item => item.id === hash);
-    if (entry || hash.startsWith("tag-")) {
+    if (hash.startsWith("tag-")) {
         search.value = "";
-        topics.value = entry ? "" : hash.slice(4);
-    }
-    filter();
-    const active = formats.find(link => link.hasAttribute("aria-current"));
-    const contents = active.parentElement;
-    if (contents.scrollWidth > contents.clientWidth) {
-        contents.scrollLeft = active.offsetLeft - (contents.clientWidth - active.offsetWidth) / 2;
-    }
-    if (entry) {
-        entry.querySelector("details").open = true;
-        entry.scrollIntoView();
-    } else {
+        topics.value = hash.slice(4);
+        filterImpressions();
         window.scrollTo(0, 0);
+        return;
     }
+    const card = document.getElementById(hash);
+    if (!card?.matches(".card")) return;
+    if (card.hidden) clearFilters.click();
+    const row = rows.get(card.closest(".shelf"));
+    row.jump(row.cards.indexOf(card), "instant");
+    row.section.scrollIntoView({ behavior: "instant" });
+    selectSection(row.section);
 }
 
-search.addEventListener("input", filter);
-topics.addEventListener("change", filter);
-window.addEventListener("hashchange", navigate);
-empty.querySelector("a").addEventListener("click", () => {
+search.addEventListener("input", filterImpressions);
+topics.addEventListener("change", filterImpressions);
+clearFilters.onclick = () => {
     search.value = "";
     topics.value = "";
-    if (location.hash === "#all") navigate();
+    if (location.hash.startsWith("#tag-")) history.replaceState(null, "", location.pathname);
+    filterImpressions();
     search.focus();
-});
-for (const link of formats) {
-    link.addEventListener("click", () => {
-        if (link.hash === location.hash) navigate();
-    });
-}
-navigate();
+};
+window.addEventListener("hashchange", openImpression);
+openImpression();

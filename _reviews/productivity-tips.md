@@ -3,6 +3,7 @@ layout: review
 title: "Productivity Tips"
 creator: "Near"
 category: article
+added: 2025-09-06
 source_url: "https://near.blog/productivity-tips/"
 tags: [productivity]
 ---

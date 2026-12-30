@@ -3,6 +3,7 @@ layout: review
 title: "steins gate"
 slug: steins-gate
 category: anime
+added: 2026-08-01
 source_url: "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"
 ---
 

@@ -1,0 +1,42 @@
+<dialog id="shelf-index" aria-labelledby="index-title">
+    <div class="index-heading">
+        <h2 id="index-title">titles</h2>
+        <button type="button" class="close-index" aria-label="Close list">×</button>
+    </div>
+    <select class="format-filter" aria-label="Impressions category" hidden>
+        <option value="">all categories</option>
+        {% for format in site.data.formats %}
+        <option value="{{ format.id }}">{{ format.label }}</option>
+        {% endfor %}
+    </select>
+    <div class="order">
+        <select aria-label="Card order">
+            <option value="original">default order</option>
+            <option value="category" hidden>by category</option>
+            <option value="newest">newest first</option>
+            <option value="oldest">oldest first</option>
+            <option value="random" hidden>shuffled</option>
+        </select>
+        <button type="button" class="shuffle">shuffle</button>
+    </div>
+    <div class="position">
+        <input type="range" min="1" value="1" aria-label="Scroll carousel">
+        <output></output>
+    </div>
+    <ol></ol>
+</dialog>
+
+<template id="index-item">
+    <li>
+        <button type="button">show card</button>
+        <a>↗</a>
+    </li>
+</template>
+
+<template id="shelf-controls">
+    <div class="shelf-controls">
+        <button type="button" class="show-index" aria-haspopup="dialog" aria-controls="shelf-index">list &amp; sort</button>
+        <button type="button" aria-label="Previous card">←</button>
+        <button type="button" aria-label="Next card">→</button>
+    </div>
+</template>

@@ -3,6 +3,7 @@ layout: review
 title: "Productivity"
 creator: "Sam Altman"
 category: article
+added: 2025-09-06
 source_url: "https://blog.samaltman.com/productivity"
 tags: [productivity]
 ---

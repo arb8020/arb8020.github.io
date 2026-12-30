@@ -1,0 +1,104 @@
+.shelf-controls .show-index, .close-index { display: none; }
+#shelf-index {
+    box-sizing: border-box;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    max-width: none;
+    overflow: hidden;
+}
+#shelf-index[open] { display: flex; flex-direction: column; }
+@media (min-width: 1080px) {
+    .home:has(#shelf-index[open]) {
+        grid-template-columns: clamp(160px, 13vw, 205px) minmax(0, 1fr) clamp(204px, 17vw, 268px);
+        gap: clamp(28px, 3vw, 52px);
+        max-width: 1700px;
+        padding-bottom: var(--top);
+    }
+    #shelf-index {
+        position: sticky;
+        inset: var(--top) auto auto;
+        max-height: calc(100dvh - var(--top) * 2);
+    }
+}
+#shelf-index .index-heading, .order, .position { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#shelf-index .index-heading { min-height: 40px; }
+#shelf-index h2 { margin: 0; font: 400 24px/1.18 var(--font-title); letter-spacing: -.025em; }
+.format-filter {
+    padding: 7px 4px;
+    margin-top: 12px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: 14px var(--font-body);
+    border: 1px solid var(--color-edge);
+    border-radius: 5px;
+}
+#shelf-index time { display: block; color: var(--color-muted); font: 11px var(--font-mono); margin-top: 4px; }
+#shelf-index button, .order select {
+    font: inherit;
+    text-align: left;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.order { margin-top: 14px; min-height: 36px; color: var(--color-muted); font-size: 14px; }
+#shelf-index .shuffle, #shelf-index a, .all-notes { color: var(--color-accent); }
+#shelf-index .shuffle { padding: 6px 0 6px 8px; }
+#shelf-index .shuffle:hover, .all-notes:hover { text-decoration: underline; text-underline-offset: 3px; }
+.position { min-height: 36px; }
+.position input { min-width: 0; width: 100%; margin: 0; height: 34px; cursor: pointer; background: transparent; appearance: none; }
+.position input::-webkit-slider-runnable-track { background: var(--color-edge); height: 3px; border-radius: 3px; }
+.position input::-moz-range-track { background: var(--color-edge); height: 3px; }
+.position input::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%; background: var(--color-accent); }
+.position input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--color-accent); }
+.position output { font: 12px var(--font-mono); color: var(--color-muted); white-space: nowrap; }
+#shelf-index ol {
+    position: relative;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-faint) transparent;
+    overscroll-behavior-y: contain;
+}
+#shelf-index li { display: flex; align-items: baseline; border-top: 1px solid var(--color-edge); }
+#shelf-index li button { flex: 1; font-size: 14px; line-height: 1.42; padding-block: 12px; text-wrap: pretty; overflow-wrap: anywhere; }
+#shelf-index li button[aria-current] { color: var(--color-accent); font-weight: 600; }
+#shelf-index li :is(button, a):hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+#shelf-index li a { text-align: center; min-width: 34px; padding: 10px 0 10px 8px; }
+#shelf-index :focus-visible { outline-offset: -2px; }
+@media (max-width: 1079px) {
+    .shelf-controls .show-index {
+        display: block;
+        border: 0;
+        width: auto;
+        margin-right: 6px;
+        color: var(--color-accent);
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    #shelf-index {
+        position: fixed;
+        inset: auto 10px max(10px, env(safe-area-inset-bottom));
+        max-width: 480px;
+        max-height: min(78dvh, 650px);
+        margin-inline: auto;
+        padding: 16px 18px 12px;
+        background: var(--color-surface);
+        border: 1px solid var(--color-edge);
+        border-radius: 14px;
+    }
+    #shelf-index::backdrop { background: rgb(35 30 23 / .27); }
+    #shelf-index .close-index { display: block; text-align: center; height: 42px; width: 42px; font-size: 24px; }
+    .order { margin-top: 0; font-size: 16px; }
+    .order select, #shelf-index .shuffle, .position { min-height: 44px; }
+    #shelf-index li button { font-size: 16px; }
+    #shelf-index li a { min-width: 44px; }
+}

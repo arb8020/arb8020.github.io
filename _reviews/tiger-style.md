@@ -3,6 +3,7 @@ layout: review
 title: "Tiger Style"
 creator: "TigerBeetle"
 category: article
+added: 2026-08-01
 source_url: "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md"
 tags: [coding, discipline]
 ---

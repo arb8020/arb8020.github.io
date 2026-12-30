@@ -3,6 +3,7 @@ layout: review
 title: "The Worst API Ever Made"
 creator: "Casey Muratori"
 category: article
+added: 2026-08-01
 source_url: "https://caseymuratori.com/blog_0025"
 tags: [coding, api-design]
 ---

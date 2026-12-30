@@ -1,0 +1,17 @@
+<article class="card impression" id="{{ work.slug }}" aria-label="{{ work.title | escape }}" data-kind="{{ work.category }}" data-tags="{{ work.tags | join: ' ' }}" data-date="{{ work.added | date_to_xmlschema }}">
+    <a class="card-head" href="{{ work.url | relative_url }}" aria-label="Open notes on {{ work.title | escape }}">
+        <span>{{ work.category }}</span><span>full page ↗</span>
+    </a>
+    <div class="window prose" tabindex="0" role="group" aria-label="Notes on {{ work.title | escape }}">
+        {% if work.category == 'song' %}
+        {% include song.html song=work %}
+        {% else %}
+        <h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+        <p class="credit">{% if work.creator %}{{ work.creator | escape }} · {% endif %}<a href="{{ work.source_url | escape }}">{{ work.source_url | split: '/' | slice: 2 | first | remove_first: 'www.' | escape }} ↗</a></p>
+        {% endif %}
+        <div class="thoughts">{{ work.content }}</div>
+        {% if work.tags.size > 0 %}
+        <p class="note-tags">{% for tag in work.tags %}<a href="{{ '/impressions/' | relative_url }}#tag-{{ tag }}">#{{ tag }}</a> {% endfor %}</p>
+        {% endif %}
+    </div>
+</article>

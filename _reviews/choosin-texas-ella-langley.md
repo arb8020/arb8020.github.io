@@ -4,6 +4,9 @@ title: "choosin' texas"
 creator: "ella langley"
 slug: choosin-texas-ella-langley
 category: song
+added: 2026-08-01
+duration: 232
+artwork: https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e2/91/4d/e2914d0a-7f1d-f04c-fbf4-c50b38548838/196873638690.jpg/100x100bb.jpg
 source_url: "https://music.apple.com/us/album/choosin-texas/1844932149?i=1844932150"
 ---
 

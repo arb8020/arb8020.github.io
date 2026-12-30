@@ -3,6 +3,11 @@ layout: review
 title: "ao no sumika"
 slug: ao-no-sumika
 category: song
+added: 2026-08-01
+duration: 196
+artwork: https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f7/b9/2c/f7b92ccc-53f5-95de-2478-677b5e814b93/4547366628210.jpg/100x100bb.jpg
+creator: "Tatsuya Kitani"
+music_url: "https://music.apple.com/us/album/where-our-blue-is/1692289095?i=1692289314"
 source_url: "https://www.youtube.com/watch?v=YY6huNJytxc"
 ---
 

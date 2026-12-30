@@ -11,17 +11,20 @@
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/cards.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/shelf-index.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/song.css' | relative_url }}">
     <script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/carousels.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/home.js' | relative_url }}"></script>
 </head>
-<body id="top">
+<body class="home" id="top">
     <header class="sidebar">
         {% include identity.html %}
         <nav class="contents" aria-label="Contents">
             {% for shelf in site.data.shelves %}
             <a href="#{{ shelf.id }}">{{ shelf.title | escape }}</a>
             {% endfor %}
-            <a href="{{ '/impressions/' | relative_url }}" title="my notes on other people’s work">impressions <span aria-hidden="true">→</span></a>
+            <a href="#impressions" title="my notes on other people’s work">impressions</a>
             {% if site.preview %}<a class="drafts" href="{{ '/drafts/' | relative_url }}">unfinished <span aria-hidden="true">→</span></a>{% endif %}
             <a class="archive" href="{{ '/archive/' | relative_url }}" title="all my writing and projects">full index <span aria-hidden="true">→</span></a>
         </nav>
@@ -29,13 +32,9 @@
 
     <main>
         {% include shelves.html %}
+        {% include impression-shelf.html %}
     </main>
 
-    <template id="shelf-controls">
-        <div class="shelf-controls">
-            <button type="button" aria-label="Previous card">←</button>
-            <button type="button" aria-label="Next card">→</button>
-        </div>
-    </template>
+    {% include carousel-controls.html %}
 </body>
 </html>

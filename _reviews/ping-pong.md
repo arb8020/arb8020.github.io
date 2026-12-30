@@ -3,6 +3,7 @@ layout: review
 title: "ping pong"
 slug: ping-pong
 category: anime
+added: 2026-08-01
 source_url: "https://www.crunchyroll.com/series/GRJQV0N3Y/ping-pong-the-animation"
 ---
 

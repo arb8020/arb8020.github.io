@@ -1,0 +1,15 @@
+{% for format in site.data.formats %}
+{% assign group = works | where: "category", format.id %}
+{% if group.size > 0 %}
+<section class="shelf" id="{{ format.id }}" aria-labelledby="{{ format.id }}-title">
+    <header class="shelf-heading">
+        <h2 id="{{ format.id }}-title">{{ format.label }}</h2>
+    </header>
+    <div class="cards">
+        {% for work in group %}
+        {% include impression-card.html %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endfor %}

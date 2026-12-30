@@ -2,6 +2,7 @@
 layout: review
 title: "What does \"medium heat\" mean?"
 category: video
+added: 2025-09-28
 source_url: "https://www.youtube.com/watch?v=HYRE6DER_zo"
 tags: [cooking]
 ---

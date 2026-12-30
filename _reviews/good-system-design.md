@@ -3,6 +3,7 @@ layout: review
 title: "Everything I Know About Good System Design"
 creator: "Sean Goedecke"
 category: article
+added: 2026-08-01
 source_url: "https://www.seangoedecke.com/good-system-design/"
 tags: [coding, systems]
 ---

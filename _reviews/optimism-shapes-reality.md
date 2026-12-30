@@ -3,6 +3,7 @@ layout: review
 title: "Optimism Shapes Reality"
 creator: "Alexandr Wang"
 category: article
+added: 2025-09-06
 source_url: "https://alexw.substack.com/p/optimism-shapes-reality"
 tags: [leadership, mental-models]
 ---

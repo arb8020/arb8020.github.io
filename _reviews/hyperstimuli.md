@@ -2,6 +2,7 @@
 layout: review
 title: "Hyperstimuli are Understimulating"
 category: article
+added: 2025-09-06
 source_url: "https://www.sympatheticopposition.com/p/hyperstimuli-are-understimulating"
 tags: [psychology, mental-models]
 ---

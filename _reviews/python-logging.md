@@ -3,6 +3,7 @@ layout: review
 title: "Python Logging"
 creator: "mCoding / James Murphy"
 category: video
+added: 2026-08-01
 source_url: "https://www.youtube.com/watch?v=9L77QExPmI0"
 tags: [coding, systems]
 ---

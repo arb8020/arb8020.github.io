@@ -2,6 +2,7 @@
 layout: review
 title: "CRANIOTOMY: Dissection of your Human Condition"
 category: article
+added: 2025-09-06
 source_url: "https://bonesawmd.substack.com/p/craniotomy-dissection-of-your-human"
 tags: [psychology]
 ---

@@ -2,6 +2,7 @@
 layout: review
 title: "Why Gifted Kids are actually special needs"
 category: video
+added: 2025-09-06
 source_url: "https://www.youtube.com/watch?v=QUjYy4Ksy1E"
 tags: [psychology, learning]
 ---

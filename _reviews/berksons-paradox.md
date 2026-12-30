@@ -3,6 +3,7 @@ layout: review
 title: "Berkson's Paradox"
 creator: "Kris Abdelmessih"
 category: article
+added: 2025-09-06
 source_url: "https://moontowermeta.com/berksons-paradox/"
 tags: [mental-models, math]
 ---

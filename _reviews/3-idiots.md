@@ -3,6 +3,7 @@ layout: review
 title: "3 idiots"
 slug: 3-idiots
 category: movie
+added: 2026-08-01
 source_url: "https://vinodchoprafilms.com/movies/3-idiots/"
 ---
 

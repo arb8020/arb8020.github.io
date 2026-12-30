@@ -3,6 +3,7 @@ layout: review
 title: "The Evolution of Trust"
 creator: "Nicky Case"
 category: game
+added: 2025-09-23
 source_url: "https://ncase.me/trust/"
 tags: [mental-models, game-theory, interactive]
 ---

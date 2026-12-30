@@ -3,6 +3,7 @@ layout: review
 title: "Your Job Is to Deliver Code You Have Proven to Work"
 creator: "Simon Willison"
 category: article
+added: 2026-08-01
 source_url: "https://simonwillison.net/2025/Dec/18/code-proven-to-work/"
 tags: [coding, llms]
 ---

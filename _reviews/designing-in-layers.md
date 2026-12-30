@@ -3,6 +3,7 @@ layout: review
 title: "Designing in Layers"
 creator: "Ryo Lu"
 category: article
+added: 2026-08-01
 source_url: "https://ryo.lu/journal/designing-in-layers"
 tags: [coding, api-design]
 ---

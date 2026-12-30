@@ -3,6 +3,7 @@ layout: review
 title: "solo leveling"
 slug: solo-leveling
 category: anime
+added: 2026-08-01
 source_url: "https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling"
 ---
 

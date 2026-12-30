@@ -2,6 +2,7 @@
 layout: review
 title: "How I Studied 600 hrs + Watched 300 hrs of Anime in 4 Months (The ULTIMATE Study Technique) 😲"
 category: video
+added: 2025-09-06
 source_url: "https://www.youtube.com/watch?v=bUjGZJIgse0&t=106s"
 tags: [learning, productivity]
 ---

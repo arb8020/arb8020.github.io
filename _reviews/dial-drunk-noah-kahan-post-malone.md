@@ -4,6 +4,9 @@ title: "dial drunk"
 creator: "noah kahan post malone"
 slug: dial-drunk-noah-kahan-post-malone
 category: song
+added: 2026-08-01
+duration: 214
+artwork: https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b2/ac/d1/b2acd102-d8cc-f8c7-4faf-9e5c74986c71/23UMGIM78666.rgb.jpg/100x100bb.jpg
 source_url: "https://music.apple.com/us/album/dial-drunk/1696597422?i=1696597425"
 ---
 

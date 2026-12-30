@@ -1,0 +1,12 @@
+{% assign works = site.reviews | where_exp: "work", "work.source_url" | sort_natural: "title" %}
+<section class="shelf" id="impressions" aria-labelledby="impressions-title">
+    <header class="shelf-heading">
+        <h2 id="impressions-title">impressions</h2>
+        <a class="all-notes" href="{{ '/impressions/' | relative_url }}">all {{ works.size }} →</a>
+    </header>
+    <div class="cards">
+        {% for work in works %}
+        {% include impression-card.html %}
+        {% endfor %}
+    </div>
+</section>

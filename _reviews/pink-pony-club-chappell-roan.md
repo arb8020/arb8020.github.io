@@ -4,6 +4,9 @@ title: "pink pony club"
 creator: "chappell roan"
 slug: pink-pony-club-chappell-roan
 category: song
+added: 2026-08-01
+duration: 258
+artwork: https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/41/bc/fb/41bcfb43-91d5-931d-5747-fb381803143f/23UMGIM21715.rgb.jpg/100x100bb.jpg
 source_url: "https://music.apple.com/us/album/pink-pony-club/1675173434?i=1675173768"
 ---
 

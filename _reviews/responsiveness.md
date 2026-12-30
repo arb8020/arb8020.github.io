@@ -3,6 +3,7 @@ layout: review
 title: "What the humans like is responsiveness"
 creator: "Sasha Chapin"
 category: article
+added: 2025-09-06
 source_url: "https://sashachapin.substack.com/p/what-the-humans-like-is-responsiveness"
 tags: [people, charisma]
 ---

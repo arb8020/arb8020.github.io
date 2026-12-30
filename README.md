@@ -6,7 +6,8 @@ Jekyll builds the public site in `_site/`. Run `bundle install` once, then `bund
 
 - Arrange existing posts and research notes by slug in `_data/shelves.yml`. The homepage uses each piece’s rendered content. External cards live in `_data/cards.yml`, with game screenshots in `assets/games/`.
 - The full index at `/archive/` lists writing and research automatically. The games section uses the games on the homepage.
-- Add an impression in `_reviews/` using [Discovery Fiction](_reviews/discovery-fiction.md) as an example. Use a category of `article`, `book`, `video`, `game`, `song`, `anime` or `movie`. The source link and your note have separate destinations.
+- Add an impression in `_reviews/` using [Discovery Fiction](_reviews/discovery-fiction.md) as an example. The note appears on the homepage, in its category at `/impressions/` and on its own page. Set `added` to the date you added it for chronological sorting. The categories and their order live in [formats.yml](_data/formats.yml).
+- For a [song](_reviews/hate-me-ellie-goulding-juice-wrld.md), include the Apple Music track URL in `source_url`, the cover URL in `artwork` and the duration in seconds in `duration`. If the original source is a video, put the track URL in `music_url` instead. Write the note in Markdown as usual.
 - MathJax and X load only on pages that use them. If X changes its widget script, the embeds fall back to links until the integrity value in `_layouts/post.html` is updated.
 
 ## Local previews

@@ -3,6 +3,7 @@ layout: review
 title: "Information Compression"
 creator: "Alexandr Wang"
 category: article
+added: 2025-09-06
 source_url: "https://alexw.substack.com/p/information-compression"
 tags: [leadership, mental-models]
 ---

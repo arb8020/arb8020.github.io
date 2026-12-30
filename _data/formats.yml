@@ -1,0 +1,14 @@
+- id: song
+  label: songs
+- id: article
+  label: articles
+- id: book
+  label: books
+- id: game
+  label: games
+- id: video
+  label: videos
+- id: anime
+  label: anime
+- id: movie
+  label: movies

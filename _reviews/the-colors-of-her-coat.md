@@ -3,6 +3,7 @@ layout: review
 title: "The Colors of Her Coat"
 creator: "Scott Alexander"
 category: article
+added: 2025-09-06
 source_url: "https://www.astralcodexten.com/p/the-colors-of-her-coat"
 tags: [philosophy]
 ---

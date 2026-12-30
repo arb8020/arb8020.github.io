@@ -15,7 +15,7 @@
         {% else %}
             {% capture url %}{{ site.arcade_url }}/games/{{ slug }}/{% endcapture %}
         {% endif %}
-        <article class="card" aria-label="{{ card.title | escape }}">
+        <article class="card" aria-label="{{ card.title | escape }}" data-date="{{ card.added | default: piece.date | date_to_xmlschema }}">
             <a class="card-head" href="{{ url }}" aria-label="Open {{ card.title | escape }}">
                 <span>{{ kind | escape }}</span>
                 <span>{% if piece or card.embed %}open{% else %}play{% endif %} ↗</span>

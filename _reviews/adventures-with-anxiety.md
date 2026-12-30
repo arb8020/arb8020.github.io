@@ -3,6 +3,7 @@ layout: review
 title: "Adventures with Anxiety!"
 creator: "Nicky Case"
 category: game
+added: 2025-09-23
 source_url: "https://ncase.me/anxiety/"
 tags: [psychology, interactive]
 ---

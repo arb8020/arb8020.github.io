@@ -3,6 +3,7 @@ layout: review
 title: "3 Tips anyone can use to instantly look more attractive"
 creator: "Charisma on Command/Charlie Houpert"
 category: video
+added: 2025-09-06
 source_url: "https://www.youtube.com/watch?v=5rXnrq3L2N0"
 tags: [people, charisma]
 ---

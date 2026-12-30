@@ -3,6 +3,7 @@ layout: review
 title: "Bhagavad Gita"
 creator: "Translation by Eknath Easwaran"
 category: book
+added: 2025-09-06
 source_url: "https://play.google.com/store/books/details?id=bcnJAAAAQBAJ&pli=1"
 tags: [philosophy, self-help]
 ---

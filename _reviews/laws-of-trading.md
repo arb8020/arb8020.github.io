@@ -3,6 +3,7 @@ layout: review
 title: "Laws of Trading"
 creator: "Agustin Lebron"
 category: book
+added: 2025-09-06
 source_url: "https://books.google.com/books/about/The_Laws_of_Trading.html?id=FSSWDwAAQBAJ&source=kp_book_description"
 tags: [mental-models, decision-making]
 ---

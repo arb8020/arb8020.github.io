@@ -3,6 +3,7 @@ layout: review
 title: "Charisma On Command Podcast with Dr. K and Joe Hudson"
 creator: "Charlie Houpert"
 category: video
+added: 2025-09-06
 source_url: "https://www.youtube.com/watch?v=KxiPnflbwJI"
 tags: [people, charisma]
 ---

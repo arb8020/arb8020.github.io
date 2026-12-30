@@ -3,6 +3,7 @@ layout: review
 title: "Discovery Fiction"
 creator: "Michael Nielsen"
 category: article
+added: 2025-09-15
 source_url: "https://michaelnotebook.com/df/index.html"
 tags: [learning]
 ---

@@ -3,17 +3,22 @@ const links = [...contents.querySelectorAll('a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
 
 function markSection() {
-    const positions = sections.map(section => section.getBoundingClientRect().top);
-    let index = Math.max(0, positions.findLastIndex(top => top <= innerHeight / 4));
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
-        const target = links.findIndex(link => link.hash === location.hash);
-        index = positions[target] >= 0 ? target : links.length - 1;
+    const visible = sections.filter(section => !section.hidden);
+    if (!visible.length) return;
+    let section = visible.findLast(item => item.getBoundingClientRect().top <= innerHeight / 4) || visible[0];
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const target = visible.find(item => "#" + item.id === location.hash);
+        section = target?.getBoundingClientRect().top >= 0 ? target : visible.at(-1);
     }
+    selectSection(section);
+}
 
-    const active = links[index];
+function selectSection(section) {
+    const active = links[sections.indexOf(section)];
     if (active.hasAttribute("aria-current")) return;
     contents.querySelector("[aria-current]")?.removeAttribute("aria-current");
     active.setAttribute("aria-current", "location");
+    contents.dispatchEvent(new CustomEvent("sectionchange", { detail: section }));
     if (contents.scrollWidth > contents.clientWidth) {
         contents.scrollLeft = active.offsetLeft - (contents.clientWidth - active.offsetWidth) / 2;
     }

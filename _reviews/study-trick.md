@@ -2,6 +2,7 @@
 layout: review
 title: "My Most POWERFUL Study Trick (Any Subject)"
 category: video
+added: 2025-09-06
 source_url: "https://youtu.be/UY2GO1ML-Bo?si=MgVjWUaMXp9vEWcD&t=234"
 tags: [learning]
 ---

@@ -3,6 +3,7 @@ layout: review
 title: "To listen well, get curious"
 creator: "Ben Kuhn"
 category: article
+added: 2025-09-06
 source_url: "https://www.benkuhn.net/listen/"
 tags: [people, charisma]
 ---

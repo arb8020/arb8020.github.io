@@ -3,6 +3,7 @@ layout: review
 title: "Atomic Habits"
 creator: "James Clear"
 category: book
+added: 2025-09-06
 source_url: "https://jamesclear.com/atomic-habits"
 tags: [self-help, habits]
 ---

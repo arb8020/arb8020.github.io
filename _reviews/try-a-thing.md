@@ -3,6 +3,7 @@ layout: review
 title: "Try a Thing Some Time"
 creator: "Near"
 category: article
+added: 2025-09-06
 source_url: "https://near.blog/try-a-thing-some-time/"
 tags: [agency, self-help]
 ---

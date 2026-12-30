@@ -2,6 +2,7 @@
 layout: review
 title: "Why 99% of people watch football wrong"
 category: video
+added: 2025-09-06
 source_url: "https://www.youtube.com/watch?v=aB8JlgXpTL0"
 tags: [sports, mental-models]
 ---

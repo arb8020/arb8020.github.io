@@ -2,6 +2,7 @@
 layout: review
 title: "How to Wash Dishes Without Hating Every Moment of It"
 category: video
+added: 2025-09-28
 source_url: "https://www.youtube.com/watch?v=vyis-EmiZXI"
 tags: [cooking]
 ---

@@ -72,7 +72,6 @@ main { container-type: inline-size; }
 .shelf-heading { display: flex; align-items: center; gap: 14px; min-height: 40px; margin-bottom: 14px; }
 .shelf-heading h2 { margin-right: auto; }
 .shelf-controls { display: flex; gap: 6px; }
-.shelf-controls[hidden] { display: none; }
 .shelf-controls button {
     border: 1px solid var(--color-edge);
     background: transparent;
@@ -87,6 +86,7 @@ main { container-type: inline-size; }
 .shelf-controls button:disabled { color: var(--color-faint); cursor: default; }
 .shelf-controls button:enabled:hover { color: var(--color-accent); border-color: currentColor; }
 .cards {
+    position: relative;
     --width: min(86%, 388px);
     display: flex;
     gap: 18px;
@@ -140,4 +140,19 @@ main { container-type: inline-size; }
     .contents .archive { margin: 0; }
     .shelf-controls button { width: 40px; height: 40px; }
     .cards { gap: 14px; }
+    :root:has(.home) { --top: 102px; }
+    .home .contents {
+        flex-wrap: wrap;
+        gap: 0 clamp(13px, 4.8vw, 20px);
+        padding-block: 2px;
+    }
+    .home .contents a { padding-block: 9px; }
+    .home .shelf-heading { gap: 8px; }
+    .home .shelf-heading h2 { font-size: clamp(22px, 6.6vw, 28px); }
+}
+@media (max-width: 370px) {
+    .home .contents { column-gap: 10px; padding-inline: 12px; font-size: 13px; }
+    .shelf-controls button { width: 35px; height: 38px; }
+    .shelf-controls { gap: 4px; }
+    .home .shelf-heading h2 { font-size: 21px; }
 }
