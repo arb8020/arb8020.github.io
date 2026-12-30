@@ -1,29 +1,29 @@
-{% assign writing = site.posts | concat: site.research-notes %}
+{% assign catalog = site.posts | concat: site.research-notes | concat: site.data.cards %}
+{% include newest-first.html items=catalog date="date" %}
 {% for shelf in site.data.shelves %}
 <section class="shelf" id="{{ shelf.id }}" aria-labelledby="{{ shelf.id }}-title">
     <header class="shelf-heading">
         <h2 id="{{ shelf.id }}-title">{{ shelf.title | escape }}</h2>
     </header>
     <div class="cards">
-        {% for slug in shelf.cards %}
-        {% assign piece = writing | where: "slug", slug | first %}
-        {% assign card = site.data.cards[slug] | default: piece %}
-        {% assign kind = card.kind | default: piece.category | default: "research note" %}
-        {% if piece.series %}{% assign kind = "december writing" %}{% endif %}
+        {% assign cards = newest_first | where_exp: "card", "shelf.cards contains card.slug" %}
+        {% for card in cards %}
+        {% assign kind = card.kind | default: card.category | default: "research note" %}
+        {% if card.series %}{% assign kind = "december writing" %}{% endif %}
         {% if card.url %}
             {% assign url = card.url | relative_url %}
         {% else %}
-            {% capture url %}{{ site.arcade_url }}/games/{{ slug }}/{% endcapture %}
+            {% capture url %}{{ site.arcade_url }}/games/{{ card.slug }}/{% endcapture %}
         {% endif %}
-        <article class="card" aria-label="{{ card.title | escape }}" data-date="{{ card.added | default: piece.date | date_to_xmlschema }}">
+        <article class="card" aria-label="{{ card.title | escape }}" data-date="{{ card.date | date_to_xmlschema }}">
             <a class="card-head" href="{{ url }}" aria-label="Open {{ card.title | escape }}">
                 <span>{{ kind | escape }}</span>
-                <span>{% if piece or card.embed %}open{% else %}play{% endif %} ↗</span>
+                <span>{% if card.url %}open{% else %}play{% endif %} ↗</span>
             </a>
-            {% if piece %}
-            <div class="window prose" tabindex="0" role="group" aria-label="Read {{ piece.title | escape }} in {{ shelf.title | escape }}">
-                <h3><a href="{{ url }}">{{ piece.title | escape }}</a></h3>
-                {{ piece.content }}
+            {% if card.content %}
+            <div class="window prose" tabindex="0" role="group" aria-label="Read {{ card.title | escape }} in {{ shelf.title | escape }}">
+                <h3><a href="{{ url }}">{{ card.title | escape }}</a></h3>
+                {{ card.content }}
             </div>
             {% elsif card.embed %}
             <div class="window embedded">
@@ -32,7 +32,7 @@
             {% else %}
             <a class="game" href="{{ url }}">
                 <h3>{{ card.title | escape }}</h3>
-                <img src="{{ '/assets/games/' | append: slug | append: '.png' | relative_url }}" alt="" loading="lazy">
+                <img src="{{ '/assets/games/' | append: card.slug | append: '.png' | relative_url }}" alt="" loading="lazy">
             </a>
             {% endif %}
         </article>

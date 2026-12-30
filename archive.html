@@ -40,7 +40,7 @@ permalink: /archive/
         </section>
         <section id="research">
             <h3>research notes</h3>
-            {% assign spaces = site.data.cards.state-spaces %}
+            {% assign spaces = site.data.cards | where: "slug", "state-spaces" | first %}
             <a href="{{ spaces.url }}"><span>{{ spaces.title }} ↗</span><small>in progress</small></a>
             {% assign notes = site.research-notes | sort: "date" | reverse %}
             {% for note in notes %}
@@ -53,9 +53,10 @@ permalink: /archive/
         <section id="projects">
             <h3>games &amp; tools <a href="{{ site.arcade_url }}/">arcade ↗</a></h3>
             {% assign arcade = site.data.shelves | where: "id", "games" | first %}
-            {% for slug in arcade.cards %}
-            <a href="{{ site.arcade_url }}/games/{{ slug }}/">
-                <span>{{ site.data.cards[slug].title | escape }} ↗</span><small>game</small>
+            {% assign games = site.data.cards | where_exp: "card", "arcade.cards contains card.slug" %}
+            {% for game in games %}
+            <a href="{{ site.arcade_url }}/games/{{ game.slug }}/">
+                <span>{{ game.title | escape }} ↗</span><small>game</small>
             </a>
             {% endfor %}
             <a href="https://github.com/arb8020/optimizing-matmul-exercises"><span>CUDA matmul optimization ↗</span><small>exercises</small></a>

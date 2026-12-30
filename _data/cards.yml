@@ -1,21 +1,21 @@
-state-spaces:
+- slug: state-spaces
   title: exploring state spaces
-  added: 2026-12-25T19:08:32-05:00
+  date: 2026-12-25T19:08:32-05:00
   url: https://chiraag-leviathan.chiraagbalu.workers.dev/notes/state-spaces/
   kind: interactive note
   embed: true
 
-loose-pieces:
+- slug: loose-pieces
   title: Loose Pieces
-  added: 2026-12-25T15:47:32-08:00
+  date: 2026-12-25T15:47:32-08:00
   kind: chess
 
-slope-school:
+- slug: slope-school
   title: Slope School
-  added: 2026-12-25T16:14:45-08:00
+  date: 2026-12-25T16:14:45-08:00
   kind: skiing & snowboarding
 
-lane-lab:
+- slug: lane-lab
   title: Lane
-  added: 2026-12-25T15:46:01-08:00
+  date: 2026-12-25T15:46:01-08:00
   kind: game

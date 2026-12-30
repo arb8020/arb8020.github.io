@@ -1,0 +1,6 @@
+{% assign dated = include.items | sort: include.date | reverse | group_by: include.date %}
+{% assign newest_first = "" | split: "" %}
+{% for batch in dated %}
+    {% assign alphabetical = batch.items | sort_natural: "title" %}
+    {% assign newest_first = newest_first | concat: alphabetical %}
+{% endfor %}

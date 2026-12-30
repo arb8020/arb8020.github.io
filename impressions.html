@@ -1,7 +1,9 @@
 ---
 permalink: /impressions/
 ---
-{% assign works = site.reviews | where_exp: "work", "work.source_url" | sort_natural: "title" %}
+{% assign entries = site.reviews | where_exp: "work", "work.source_url" %}
+{% include newest-first.html items=entries date="added" %}
+{% assign works = newest_first %}
 {% assign topics = works | map: 'tags' | compact | join: ' ' | split: ' ' | uniq | sort %}
 {% assign intro = site.reviews | where: "category", "manifesto" | first %}
 <!doctype html>

@@ -24,11 +24,11 @@ class Carousel {
         this.section = section;
         this.name = section.querySelector("h2").textContent;
         this.track = section.querySelector(".cards");
-        this.original = [...this.track.children];
-        this.cards = this.original;
-        this.ordered = this.original;
+        this.newestFirst = [...this.track.children];
+        this.cards = this.newestFirst;
+        this.ordered = this.newestFirst;
         this.matches = () => true;
-        this.order = "original";
+        this.order = "newest";
         this.current = 0;
         this.track.id = section.id + "-cards";
 
@@ -72,12 +72,13 @@ class Carousel {
 
     sort(mode) {
         this.order = mode;
-        const sorted = [...this.original];
-        if (mode === "oldest" || mode === "newest") {
-            const direction = mode === "oldest" ? 1 : -1;
-            sorted.sort((a, b) => direction * (Date.parse(a.dataset.date) - Date.parse(b.dataset.date)));
+        if (mode === "random") {
+            this.ordered = shuffled(this.ordered);
+        } else if (mode === "oldest") {
+            this.ordered = [...this.newestFirst].sort((a, b) => Date.parse(a.dataset.date) - Date.parse(b.dataset.date));
+        } else {
+            this.ordered = this.newestFirst;
         }
-        this.ordered = mode === "random" ? shuffled(this.ordered) : sorted;
         for (const card of this.ordered) {
             if (this.track.moveBefore) this.track.moveBefore(card, null);
             else this.track.append(card);
@@ -88,7 +89,7 @@ class Carousel {
     filter(matches) {
         this.matches = matches;
         this.cards = this.ordered.filter(matches);
-        for (const card of this.original) card.hidden = !this.cards.includes(card);
+        for (const card of this.ordered) card.hidden = !this.cards.includes(card);
         this.section.hidden = this.cards.length === 0;
         if (this.section.hidden) return;
         this.jump(0, "instant");
@@ -156,13 +157,15 @@ function showIndex(row) {
     order.parentElement.hidden = row.cards.length < 2;
     slider.parentElement.hidden = row.cards.length < 2;
     slider.max = row.cards.length;
+    const showDates = row.order !== "random" && row.cards.some(card =>
+        card.dataset.date.slice(0, 10) !== row.cards[0].dataset.date.slice(0, 10));
     const items = row.cards.map((card, i) => {
         const item = indexItem.content.firstElementChild.cloneNode(true);
         const title = card.getAttribute("aria-label");
         const [jump, link] = item.children;
         jump.textContent = title;
         jump.setAttribute("aria-label", "Show " + title);
-        if (row.order === "oldest" || row.order === "newest") {
+        if (showDates) {
             const stamp = document.createElement("time");
             stamp.dateTime = card.dataset.date.slice(0, 10);
             stamp.textContent = stamp.dateTime;
