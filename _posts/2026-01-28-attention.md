@@ -1,7 +1,7 @@
 ---
 layout: poem
 title: "attention"
-date: 2026-08-01
+date: 2026-01-28
 slug: attention
 category: poem
 ---

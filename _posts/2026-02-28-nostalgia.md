@@ -1,7 +1,7 @@
 ---
 layout: poem
 title: "nostalgia"
-date: 2026-08-01
+date: 2026-02-28
 slug: nostalgia
 category: poem
 ---

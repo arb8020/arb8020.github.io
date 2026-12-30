@@ -1,7 +1,7 @@
 ---
 layout: poem
 title: "the threshold"
-date: 2026-08-01
+date: 2026-03-23
 slug: the-threshold
 category: poem
 ---
