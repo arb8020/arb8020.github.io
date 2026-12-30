@@ -1,17 +1,45 @@
-for (const preview of document.querySelectorAll(".window")) {
-    const card = preview.closest(".card");
-    let dwell;
-    card.addEventListener("pointerenter", event => {
-        if (event.pointerType === "touch") return;
-        dwell = setTimeout(() => card.classList.add("reading"), 240);
-    });
-    card.addEventListener("pointerleave", () => {
-        clearTimeout(dwell);
-        card.classList.remove("reading");
-    });
-    preview.addEventListener("click", () => card.classList.add("reading"));
-    if (!preview.classList.contains("prose")) continue;
+let reading;
+let dwell;
+let dismiss;
 
+function showPreview(card) {
+    clearTimeout(dwell);
+    clearTimeout(dismiss);
+    if (reading === card || card?.hidden) return;
+    reading?.classList.remove("reading");
+    reading = card;
+    if (!card) return;
+    card.classList.add("reading");
+    const row = rows.get(card.closest(".shelf"));
+    if (row.cards[row.current] !== card) row.highlight(row.cards.indexOf(card));
+}
+
+for (const card of document.querySelectorAll(".card")) {
+    card.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(dismiss);
+        if (card === reading) return;
+        clearTimeout(dwell);
+        dwell = setTimeout(() => showPreview(card), reading ? 85 : 155);
+    });
+    card.addEventListener("pointerleave", event => {
+        clearTimeout(dwell);
+        if (event.pointerType === "mouse" && reading) {
+            clearTimeout(dismiss);
+            dismiss = setTimeout(() => showPreview(null), 155);
+        }
+    });
+    card.addEventListener("focusin", event => {
+        if (event.target.matches(":focus-visible")) showPreview(card);
+    });
+    card.addEventListener("click", event => {
+        if (event.target.closest("a, button, video")) return;
+        const collapse = reading === card && event.target.closest(".card-intro");
+        showPreview(collapse ? null : card);
+    });
+
+    const preview = card.querySelector(".prose");
+    if (!preview) continue;
     function showPosition() {
         preview.classList.toggle("at-end", preview.scrollTop + preview.clientHeight >= preview.scrollHeight - 1);
     }
@@ -19,6 +47,13 @@ for (const preview of document.querySelectorAll(".window")) {
     new ResizeObserver(showPosition).observe(preview);
     preview.addEventListener("load", showPosition, true);
 }
+
+function leavePreview(event) {
+    if (reading && !reading.contains(event.target)) showPreview(null);
+}
+document.addEventListener("click", leavePreview);
+document.addEventListener("focusin", leavePreview);
+window.addEventListener("scroll", () => clearTimeout(dwell), { passive: true });
 
 const sectionMenu = document.querySelector(".sections");
 sectionMenu.open = desktop.matches;
@@ -36,7 +71,13 @@ function dismissTitles(event) {
 document.addEventListener("pointerdown", dismissTitles);
 document.addEventListener("focusin", dismissTitles);
 document.addEventListener("keydown", event => {
-    if (desktop.matches || event.key !== "Escape" || event.defaultPrevented) return;
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    if (reading) {
+        if (reading.contains(document.activeElement)) reading.querySelector(".card-head").focus({ preventScroll: true });
+        showPreview(null);
+        return;
+    }
+    if (desktop.matches) return;
     const marks = document.querySelector('.marks[aria-expanded="true"]');
     if (marks) rows.get(marks.closest(".shelf")).toggleTitles(false);
     else if (sectionMenu.open) {

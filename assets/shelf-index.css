@@ -44,14 +44,15 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    height: var(--card-height);
+    height: var(--preview-height);
     padding-block: 2px;
 }
 .marks span { width: 1px; flex: 0 1 32px; background: #c7c2b7; }
 .marks span.active { width: 2px; background: var(--color-accent); }
 @media (min-width: 1080px) {
-    .spine { position: absolute; top: 0; bottom: 6px; left: 100%; width: var(--side); padding-left: 15px; }
-    .title-list { display: grid; grid-template-rows: 1fr var(--card-height); height: 100%; }
+    .spine { position: absolute; top: 0; bottom: 0; left: 100%; width: var(--side); padding-left: 15px; }
+    .collection .spine { bottom: 6px; }
+    .title-list { display: grid; grid-template-rows: 53px minmax(0, 1fr); height: 100%; }
     .order { margin: 0 17px 13px 0; }
     .title-list ol { align-self: start; max-height: 100%; }
     .title-list li button { padding-right: 25px; }
@@ -66,7 +67,16 @@
     .title-list li:has([aria-current])::after { width: 2px; background: var(--color-accent); }
     .title-list li:hover::after { background: var(--color-accent); }
     .spine .marks { display: none; }
-    .spine.long .marks { display: flex; position: absolute; bottom: 0; right: 17px; align-items: end; z-index: 1; width: 8px; }
+    .spine.long .marks {
+        display: flex;
+        position: absolute;
+        bottom: 0;
+        right: 17px;
+        align-items: end;
+        z-index: 1;
+        width: 8px;
+        height: calc(100% - 53px);
+    }
     .spine.long .marks span { width: 8px; background: linear-gradient(to left, #c7c2b7 1px, transparent 1px); }
     .spine.long .marks :is(.active, span:hover) { background: linear-gradient(to left, var(--color-accent) 2px, transparent 2px); }
     .spine.long li::after { display: none; }
@@ -89,7 +99,8 @@
     .marks span.active { width: 3px; }
     .marks[aria-expanded="false"] + .title-list { display: none; }
     .shelf:has(.marks[aria-expanded="true"]) .cards { visibility: hidden; }
-    .title-list { position: absolute; bottom: 0; left: 0; right: 24px; height: var(--card-height); display: flex; flex-direction: column; }
+    .title-list { position: absolute; bottom: 0; left: 0; right: 24px; height: min(var(--preview-height), 100% - 52px); display: flex; flex-direction: column; }
+    .home .shelf:has(.marks[aria-expanded="true"]) { --preview-height: var(--card-height); }
     .title-list li button, .order button { min-height: 44px; }
     .order { flex-shrink: 0; font-size: 13px; justify-content: start; gap: 24px; border-bottom: 1px solid var(--color-edge); }
     .order button { text-align: center; min-width: 44px; }

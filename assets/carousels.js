@@ -25,6 +25,15 @@ class Carousel {
         this.current = 0;
         this.track.id = section.id + "-cards";
 
+        const headings = [...this.track.querySelectorAll(".card-intro")];
+        if (headings.length) {
+            const fitTitles = new ResizeObserver(() => {
+                const tallest = Math.max(...headings.map(heading => heading.offsetHeight));
+                section.style.setProperty("--title-height", (tallest + 2) + "px");
+            });
+            for (const heading of headings) fitTitles.observe(heading);
+        }
+
         const controls = controlsTemplate.content.firstElementChild.cloneNode(true);
         this.spine = controls.querySelector(".spine");
         this.marks = controls.querySelector(".marks");

@@ -58,22 +58,29 @@
 .prose code { font: 12px/1.55 var(--font-mono); }
 .prose pre { padding: 9px; background: var(--color-bg); }
 .prose td, .prose th { padding: 3px 8px; white-space: nowrap; text-align: start; }
+.embedded { container-type: inline-size; }
 .embedded iframe {
+    --crop: 113px;
     display: block;
     border: 0;
     width: 115%;
-    height: calc(115% + 64px);
-    margin-top: -51px;
+    height: calc(115% + var(--crop) / .87);
+    margin-top: calc(-1 * var(--crop));
     transform: scale(.87);
     transform-origin: top left;
     pointer-events: none;
 }
-.card:is(.reading, :focus-within) .window, .window.at-end { mask-image: none; }
-.card:is(.reading, :focus-within) .prose { overflow-y: auto; }
-.card:is(.reading, :focus-within) iframe { pointer-events: auto; }
+@container (width < 310px) {
+    .embedded iframe { --crop: 149px; }
+}
+@container (width < 239px) {
+    .embedded iframe { --crop: 161px; }
+}
+.card.reading .window, .window.at-end { mask-image: none; }
+.card.reading .prose { overflow-y: auto; }
+.card.reading iframe { pointer-events: auto; }
 .card:is(.reading, :focus-within, :hover) { border-color: #aaa496; }
 .game { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.game h3:first-child { margin: 19px 21px 14px; }
 .game img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
 
 .card.current { border-color: #87a9a3; }
@@ -84,3 +91,32 @@
 .thoughts p { white-space: pre-line; }
 .note-tags { font: 12px/1.5 var(--font-mono); }
 .impression .note-tags a { display: inline-block; margin: 0 8px 5px 0; text-decoration: none; }
+
+.card:has(.card-intro) { height: var(--preview-height); }
+.card:not(.reading) .card-intro + .window { pointer-events: none; }
+@media (hover: none) {
+    .card:not(.reading) .game { pointer-events: none; }
+}
+.card-intro { flex: none; padding: 13px 18px 9px; }
+.card-intro time { display: block; color: var(--color-muted); font: 11px/1.4 var(--font-mono); }
+.card-intro h3 { margin: 6px 0 0; font: 400 24px/1.17 var(--font-title); letter-spacing: -.025em; text-wrap: pretty; }
+.card-intro h3 a:hover { color: var(--color-accent); }
+.card-intro + .prose { padding: 0 18px; }
+.card-intro + .prose > :first-child { margin-top: 0; }
+@media (max-width: 359px) {
+    .card-intro { padding: 12px 13px 9px; }
+    .card-intro h3 { font-size: 21px; }
+}
+.card:not(.reading) .card-intro + :is(.window, .game) {
+    opacity: .67;
+    mask-image: linear-gradient(black 4%, transparent 100%);
+}
+.card.reading:has(.card-intro) {
+    height: var(--card-height);
+    box-shadow: 0 3px 7px var(--color-shadow);
+    z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .card { transition: height .19s ease-out, border-color .17s; }
+    .card-intro + :is(.window, .game) { transition: opacity .18s; }
+}

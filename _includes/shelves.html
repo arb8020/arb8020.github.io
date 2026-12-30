@@ -15,9 +15,12 @@
         {% endif %}
         <article class="card" aria-label="{{ card.title | escape }}" data-date="{{ card.date | date_to_xmlschema }}">
             <a class="card-head" href="{{ url }}" aria-label="Open {{ card.title | escape }}">↗</a>
+            <header class="card-intro">
+                <time datetime="{{ card.date | date: '%Y-%m-%d' }}">{{ card.date | date: "%b %-d, %Y" | downcase }}</time>
+                <h3><a href="{{ url }}">{{ card.title | escape }}</a></h3>
+            </header>
             {% if card.content %}
             <div class="window prose" tabindex="0" role="group" aria-label="Read {{ card.title | escape }} in {{ shelf.title | escape }}">
-                <h3><a href="{{ url }}">{{ card.title | escape }}</a></h3>
                 {{ card.content }}
             </div>
             {% elsif card.embed %}
@@ -25,8 +28,7 @@
                 <iframe title="{{ card.title | escape }}" src="{{ url }}" loading="lazy"></iframe>
             </div>
             {% else %}
-            <a class="game" href="{{ url }}">
-                <h3>{{ card.title | escape }}</h3>
+            <a class="game" href="{{ url }}" aria-label="Play {{ card.title | escape }}">
                 <img src="{{ '/assets/games/' | append: card.slug | append: '.png' | relative_url }}" alt="" loading="lazy">
             </a>
             {% endif %}
