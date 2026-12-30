@@ -1,3 +1,4 @@
+const desktop = matchMedia("(min-width: 1080px)");
 const controlsTemplate = document.querySelector("#shelf-controls");
 const indexItem = document.querySelector("#index-item");
 
@@ -25,18 +26,23 @@ class Carousel {
         this.track.id = section.id + "-cards";
 
         const controls = controlsTemplate.content.firstElementChild.cloneNode(true);
-        this.picker = controls.querySelector(".picker");
-        this.count = this.picker.querySelector("summary");
-        this.list = this.picker.querySelector("ol");
+        this.spine = controls.querySelector(".spine");
+        this.marks = controls.querySelector(".marks");
+        this.titles = controls.querySelector(".title-list");
+        this.titles.id = section.id + "-titles";
+        this.marks.setAttribute("aria-controls", this.titles.id);
+        this.list = this.titles.querySelector("ol");
         this.orderOptions = controls.querySelectorAll(".order button");
         const previous = controls.querySelector(".previous");
         const next = controls.querySelector(".next");
         for (const button of [previous, next]) button.setAttribute("aria-controls", this.track.id);
         section.querySelector(".shelf-heading").append(controls);
-        this.picker.addEventListener("toggle", () => {
-            if (this.picker.open) this.showTitles();
-        });
-        this.picker.addEventListener("keydown", event => this.browseTitles(event));
+        this.marks.onclick = event => {
+            if (!desktop.matches) this.toggleTitles(this.marks.getAttribute("aria-expanded") !== "true");
+            else if (event.target.matches("span")) this.jump([...this.marks.children].indexOf(event.target));
+        };
+        this.spine.addEventListener("keydown", event => this.browseTitles(event));
+        desktop.addEventListener("change", () => this.toggleTitles(false));
         for (const option of this.orderOptions) option.onclick = () => this.sort(option.value);
         previous.onclick = () => this.step(-1);
         next.onclick = () => this.step(1);
@@ -46,8 +52,11 @@ class Carousel {
             next.disabled = this.current === this.cards.length - 1;
             previous.hidden = next.hidden = end <= 1;
         };
-        this.updateCount();
-        new ResizeObserver(this.updateArrows).observe(this.track);
+        this.showTitles();
+        new ResizeObserver(() => {
+            this.updateArrows();
+            this.positionSpine();
+        }).observe(this.track);
         let settling;
         this.track.addEventListener("scroll", () => {
             clearTimeout(settling);
@@ -84,8 +93,9 @@ class Carousel {
         for (const card of this.ordered) card.hidden = !this.cards.includes(card);
         this.section.hidden = this.cards.length === 0;
         if (this.section.hidden) return;
+        this.current = 0;
+        this.showTitles();
         this.jump(0, "instant");
-        if (this.picker.open) this.showTitles();
     }
 
     jump(i, behavior = "auto") {
@@ -104,7 +114,7 @@ class Carousel {
         this.track.querySelector(".current")?.classList.remove("current");
         this.current = i;
         this.cards[i].classList.add("current");
-        this.updateCount();
+        this.markPosition();
         this.updateArrows();
     }
 
@@ -133,72 +143,71 @@ class Carousel {
         this.jump(i);
     }
 
-    updateCount() {
-        this.picker.hidden = this.cards.length < 2;
-        this.count.textContent = (this.current + 1) + " / " + this.cards.length;
-        this.count.setAttribute("aria-label", this.name + ", card " + (this.current + 1) + " of " + this.cards.length + ". Browse titles and sort");
-        if (!this.picker.open) return;
+    showTitles() {
+        this.spine.hidden = this.cards.length < 2;
+        const items = this.cards.map((card, i) => {
+            const item = indexItem.content.firstElementChild.cloneNode(true);
+            const title = card.getAttribute("aria-label");
+            const jump = item.querySelector("button");
+            jump.textContent = title;
+            jump.setAttribute("aria-controls", this.track.id);
+            jump.onclick = () => {
+                if (!desktop.matches) this.toggleTitles(false);
+                this.jump(i);
+                const bounds = this.section.getBoundingClientRect();
+                if (bounds.top < 0 || bounds.bottom > innerHeight) this.section.scrollIntoView();
+            };
+            return item;
+        });
+        this.list.replaceChildren(...items);
+        this.marks.replaceChildren(...this.cards.map(() => document.createElement("span")));
+        for (const option of this.orderOptions) {
+            option.setAttribute("aria-pressed", option.value === this.order);
+        }
+        this.positionSpine();
+        this.markPosition();
+    }
+
+    markPosition() {
+        this.marks.setAttribute("aria-label", this.name + ", card " + (this.current + 1) + " of " + this.cards.length + ". Browse titles and sort");
+        this.marks.querySelector(".active")?.classList.remove("active");
+        this.marks.children[this.current].classList.add("active");
         this.list.querySelector("[aria-current]")?.removeAttribute("aria-current");
-        this.list.children[this.current]?.firstElementChild.setAttribute("aria-current", "true");
+        this.list.children[this.current].firstElementChild.setAttribute("aria-current", "true");
+        this.revealCurrentTitle();
+    }
+
+    positionSpine() {
+        this.marks.tabIndex = desktop.matches ? -1 : 0;
+        this.spine.classList.toggle("long", this.list.scrollHeight > this.list.clientHeight + 1);
+        this.revealCurrentTitle();
+    }
+
+    revealCurrentTitle() {
+        if (!this.list.clientHeight) return;
+        const item = this.list.children[this.current];
+        const bottom = item.offsetTop + item.offsetHeight;
+        if (item.offsetTop < this.list.scrollTop) this.list.scrollTop = item.offsetTop;
+        if (bottom > this.list.scrollTop + this.list.clientHeight) this.list.scrollTop = bottom - this.list.clientHeight;
+    }
+
+    toggleTitles(open) {
+        if (!open && this.titles.contains(document.activeElement) && !desktop.matches) {
+            this.marks.focus({ preventScroll: true });
+        }
+        this.marks.setAttribute("aria-expanded", open);
+        this.positionSpine();
     }
 
     browseTitles(event) {
         if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
         event.preventDefault();
-        if (!this.picker.open) {
-            this.picker.addEventListener("toggle", () => {
-                this.list.querySelector("[aria-current]")?.focus();
-            }, { once: true });
-            this.picker.open = true;
-            return;
-        }
+        if (!desktop.matches) this.toggleTitles(true);
         const buttons = [...this.list.querySelectorAll("button")];
         const index = buttons.indexOf(event.target);
         const next = index === -1 ? this.current : index + (event.key === "ArrowDown" ? 1 : -1);
         buttons.at(next % buttons.length).focus();
     }
-
-    showTitles() {
-        const items = this.cards.map((card, i) => {
-            const item = indexItem.content.firstElementChild.cloneNode(true);
-            const title = card.getAttribute("aria-label");
-            const [jump, link] = item.children;
-            jump.textContent = title;
-            jump.onclick = () => {
-                this.picker.open = false;
-                this.count.focus({ preventScroll: true });
-                this.jump(i);
-                const bounds = this.section.getBoundingClientRect();
-                if (bounds.top < 0 || bounds.bottom > innerHeight) this.section.scrollIntoView();
-            };
-            link.href = card.querySelector(".card-head").href;
-            link.setAttribute("aria-label", "Open " + title);
-            return item;
-        });
-        this.list.replaceChildren(...items);
-        for (const option of this.orderOptions) {
-            option.setAttribute("aria-pressed", option.value === this.order);
-        }
-        this.updateCount();
-        this.placeTitles();
-        const selected = items[this.current];
-        this.list.scrollTop = selected.offsetTop - (this.list.clientHeight - selected.offsetHeight) / 2;
-    }
-
-    placeTitles() {
-        this.picker.style.removeProperty("--menu-height");
-        const bounds = this.count.getBoundingClientRect();
-        const below = innerHeight - bounds.bottom - 16;
-        const above = bounds.top - 16;
-        const openAbove = below < this.list.parentElement.offsetHeight && above > below;
-        this.picker.classList.toggle("above", openAbove);
-        this.picker.style.setProperty("--menu-height", (openAbove ? above : below) + "px");
-    }
 }
 
 const rows = new Map(sections.map(section => [section, new Carousel(section)]));
-window.addEventListener("resize", () => {
-    for (const row of rows.values()) {
-        if (row.picker.open) row.placeTitles();
-    }
-});

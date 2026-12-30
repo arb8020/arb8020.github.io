@@ -1,24 +1,27 @@
 <template id="index-item">
     <li>
         <button type="button">show card</button>
-        <a>↗</a>
     </li>
 </template>
 
 <template id="shelf-controls">
     <div class="shelf-controls">
         <button type="button" class="previous" aria-label="Previous card">←</button>
-        <details class="picker" name="carousel">
-            <summary></summary>
+        <div class="spine">
+            <button type="button" class="marks" aria-label="Browse titles and sort" aria-expanded="false"></button>
             <div class="title-list">
                 <div class="order" role="group" aria-label="Card order">
-                    <button type="button" value="newest" aria-pressed="true">newest first</button>
-                    <button type="button" value="oldest" aria-pressed="false">oldest first</button>
-                    <button type="button" value="random" aria-pressed="false">shuffle</button>
+                    <button type="button" value="newest" aria-label="Newest first" aria-pressed="true">newest</button>
+                    <button type="button" value="oldest" aria-label="Oldest first" aria-pressed="false">oldest</button>
+                    <button type="button" value="random" aria-label="Shuffle" title="Shuffle" aria-pressed="false">
+                        <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1.5 4h2C8 4 10 14 14 14h2.5m-2.5-2.5 2.5 2.5-2.5 2.5M1.5 14h2C5 14 6 13 7.5 11m3-4C12 5 13 4 14 4h2.5m-2.5-2.5L16.5 4 14 6.5"/>
+                        </svg>
+                    </button>
                 </div>
                 <ol></ol>
             </div>
-        </details>
+        </div>
         <button type="button" class="next" aria-label="Next card">→</button>
     </div>
 </template>
