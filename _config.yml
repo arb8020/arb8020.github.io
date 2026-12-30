@@ -1,4 +1,5 @@
 markdown: kramdown
+timezone: America/Los_Angeles
 permalink: /posts/:slug/
 arcade_url: https://chiraag-arcade.chiraagbalu.workers.dev
 exclude:

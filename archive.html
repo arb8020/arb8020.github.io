@@ -56,7 +56,7 @@ permalink: /archive/
             {% assign games = site.data.cards | where_exp: "card", "arcade.cards contains card.slug" %}
             {% for game in games %}
             <a href="{{ site.arcade_url }}/games/{{ game.slug }}/">
-                <span>{{ game.title | escape }} ↗</span><small>game</small>
+                <span>{{ game.title | escape }} ↗</span><small>{% if game.under_construction %}under construction{% else %}game{% endif %}</small>
             </a>
             {% endfor %}
             <a href="https://github.com/arb8020/optimizing-matmul-exercises"><span>CUDA matmul optimization ↗</span><small>exercises</small></a>

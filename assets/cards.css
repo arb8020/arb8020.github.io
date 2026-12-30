@@ -82,6 +82,23 @@
 .card:is(.reading, :focus-within, :hover) { border-color: #aaa496; }
 .game { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .game img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+.construction {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(50%, 50%) rotate(-45deg) translateY(-76px);
+    width: 200px;
+    padding-block: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    font: 750 10px/1.7 var(--font-body);
+    letter-spacing: .045em;
+    color: #151410;
+    background:
+        linear-gradient(#ffda38 0 0) center / 100% calc(100% - 8px) no-repeat,
+        repeating-linear-gradient(-60deg, #151410 0 5px, #ffda38 5px 10px);
+    pointer-events: none;
+}
 
 .card.current { border-color: #87a9a3; }
 .card:has(.embedded) { background: var(--color-bg); }

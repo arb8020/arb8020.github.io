@@ -2,7 +2,7 @@
 {% include newest-first.html items=catalog date="date" %}
 {% for shelf in site.data.shelves %}
 <section class="shelf" id="{{ shelf.id }}" aria-labelledby="{{ shelf.id }}-title">
-    <header class="shelf-heading">
+    <header class="shelf-heading"{% if shelf.previous_id %} id="{{ shelf.previous_id }}"{% endif %}>
         <h2 id="{{ shelf.id }}-title">{{ shelf.title | escape }}</h2>
     </header>
     <div class="cards">
@@ -31,6 +31,7 @@
             <a class="game" href="{{ url }}" aria-label="Play {{ card.title | escape }}">
                 <img src="{{ '/assets/games/' | append: card.slug | append: '.png' | relative_url }}" alt="" loading="lazy">
             </a>
+            {% if card.under_construction %}<span class="construction">under construction</span>{% endif %}
             {% endif %}
         </article>
         {% endfor %}

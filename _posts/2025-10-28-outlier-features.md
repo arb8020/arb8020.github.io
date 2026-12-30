@@ -3,7 +3,7 @@ layout: post
 title: "emergent outlier features in 2025"
 date: 2025-10-29
 slug: outlier-features
-category: essay
+category: exploration
 ---
 
 tl;dr: re-running Dettmers’ 2022 “6.7 B outlier-feature phase-transition” experiment on 7 recent MoE and 5 Qwen3 dense models shows no sudden jump in layer coordination. the activation signature for the anecdotal 7B “intelligence threshold” seems to have vanished, probably thanks to post-2022 architecture/data changes, but further study on the question is required 

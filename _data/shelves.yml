@@ -1,10 +1,12 @@
-- id: technical
-  title: technical
-  cards: [state-spaces, outlier-features, keeping-llm-code-honest, routing-sucks, webscraping-monads]
+- id: explorations
+  previous_id: technical
+  title: explorations
+  cards: [state-spaces, outlier-features, webscraping-monads]
 
-- id: personal
-  title: personal
-  cards: [december-writing-day-5, december-writing-day-6, december-writing-day-2, spectator-sport, december-writing-day-4, motivated-moment, fingerprints-in-silicon]
+- id: essays
+  previous_id: personal
+  title: essays
+  cards: [december-writing-day-5, december-writing-day-6, december-writing-day-2, spectator-sport, december-writing-day-4, motivated-moment, fingerprints-in-silicon, keeping-llm-code-honest, routing-sucks]
 
 - id: fiction
   title: stories & poems
@@ -12,4 +14,4 @@
 
 - id: games
   title: games
-  cards: [loose-pieces, slope-school, lane-lab]
+  cards: [loose-pieces, slope-school]
