@@ -55,20 +55,6 @@ class Carousel {
         }, { passive: true });
         this.track.addEventListener("keydown", event => this.navigateWithKeys(event));
 
-        let hover;
-        const endHover = () => {
-            clearTimeout(hover);
-            hover = null;
-        };
-        section.addEventListener("pointermove", event => {
-            if (event.pointerType !== "mouse" || hover) return;
-            hover = setTimeout(() => {
-                if (!section.hidden) selectSection(section);
-                hover = null;
-            }, 130);
-        });
-        window.addEventListener("scroll", endHover, { passive: true });
-        section.addEventListener("pointerleave", endHover);
         section.addEventListener("focusin", event => {
             selectSection(section);
             const card = event.target.closest(".card");
