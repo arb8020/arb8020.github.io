@@ -75,11 +75,6 @@
 .game img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
 
 .card.current { border-color: var(--color-accent); }
-.all-notes { font-size: 14px; white-space: nowrap; }
-@media (max-width: 520px) {
-    #impressions .shelf-heading { position: relative; margin-bottom: 42px; }
-    .all-notes { position: absolute; top: 100%; left: 0; }
-}
 .impression .prose { overflow-y: auto; }
 .impression .prose .credit { margin-top: -6px; color: var(--color-muted); font-size: 13px; }
 .thoughts > :first-child { margin-top: 0; }

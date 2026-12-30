@@ -1,8 +1,9 @@
 const indexPanel = document.querySelector("#shelf-index");
 const indexList = indexPanel.querySelector("ol");
 const indexItem = document.querySelector("#index-item");
-const order = indexPanel.querySelector(".order select");
-const formatFilter = indexPanel.querySelector(".format-filter");
+const order = indexPanel.querySelector(".order details");
+const orderLabel = order.querySelector("summary");
+const orderOptions = [...order.querySelectorAll("button")];
 const slider = indexPanel.querySelector("input");
 const compact = matchMedia("(max-width: 1079px)");
 const controlsTemplate = document.querySelector("#shelf-controls");
@@ -28,7 +29,6 @@ class Carousel {
         this.ordered = this.original;
         this.matches = () => true;
         this.order = "original";
-        this.format = "";
         this.current = 0;
         this.track.id = section.id + "-cards";
 
@@ -46,6 +46,7 @@ class Carousel {
         next.onclick = () => this.step(1);
         this.updateArrows = () => {
             const end = this.track.scrollWidth - this.track.clientWidth;
+            browse.hidden = this.cards.length < 2;
             previous.disabled = this.track.scrollLeft < 1;
             next.disabled = this.track.scrollLeft >= end - 1;
             previous.hidden = next.hidden = end <= 1;
@@ -72,7 +73,6 @@ class Carousel {
     sort(mode) {
         this.order = mode;
         const sorted = [...this.original];
-        if (mode === "category") sorted.sort((a, b) => a.dataset.kind.localeCompare(b.dataset.kind));
         if (mode === "oldest" || mode === "newest") {
             const direction = mode === "oldest" ? 1 : -1;
             sorted.sort((a, b) => direction * (Date.parse(a.dataset.date) - Date.parse(b.dataset.date)));
@@ -147,12 +147,15 @@ class Carousel {
 function showIndex(row) {
     activeRow = row;
     indexPanel.querySelector("h2").textContent = row.name;
-    formatFilter.hidden = row.section.id !== "impressions";
-    formatFilter.value = row.format;
-    order.querySelector('[value="category"]').hidden = formatFilter.hidden || Boolean(row.format);
-    order.value = row.order;
+    order.open = false;
+    const selected = orderOptions.find(option => option.value === row.order);
+    orderLabel.textContent = selected?.textContent ?? "shuffled";
+    for (const option of orderOptions) {
+        option.setAttribute("aria-pressed", option === selected);
+    }
+    order.parentElement.hidden = row.cards.length < 2;
+    slider.parentElement.hidden = row.cards.length < 2;
     slider.max = row.cards.length;
-    slider.disabled = row.cards.length === 1;
     const items = row.cards.map((card, i) => {
         const item = indexItem.content.firstElementChild.cloneNode(true);
         const title = card.getAttribute("aria-label");
@@ -205,13 +208,31 @@ function positionIndex() {
 
 const rows = new Map(sections.map(section => [section, new Carousel(section)]));
 contents.addEventListener("sectionchange", event => showIndex(rows.get(event.detail)));
-order.onchange = () => activeRow.sort(order.value);
-formatFilter.onchange = () => {
-    const row = activeRow;
-    row.format = formatFilter.value;
-    row.filter(card => !row.format || card.dataset.kind === row.format);
-    if (row.order === "category" && row.format) row.sort("original");
+for (const option of orderOptions) {
+    option.onclick = () => {
+        activeRow.sort(option.value);
+        orderLabel.focus({ preventScroll: true });
+    };
+}
+order.onkeydown = event => {
+    if (event.key === "Escape" && order.open) {
+        event.preventDefault();
+        order.open = false;
+        orderLabel.focus();
+    }
+    if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    order.open = true;
+    const current = orderOptions.indexOf(event.target);
+    const next = event.key === "ArrowDown" ? current + 1 : Math.max(0, current) - 1;
+    orderOptions.at(next % orderOptions.length).focus();
 };
+function dismissOrder(event) {
+    if (order.open && !order.contains(event.target)) order.open = false;
+}
+document.addEventListener("pointerdown", dismissOrder);
+document.addEventListener("focusin", dismissOrder);
+indexPanel.addEventListener("close", () => { order.open = false; });
 indexPanel.querySelector(".shuffle").onclick = () => activeRow.sort("random");
 slider.oninput = () => activeRow.jump(Number(slider.value) - 1, "instant");
 indexPanel.querySelector(".close-index").onclick = () => indexPanel.close();

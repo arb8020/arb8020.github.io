@@ -26,7 +26,7 @@ permalink: /impressions/
     <header class="sidebar">
         {% include identity.html %}
         <nav class="contents" aria-label="Browse impressions">
-            <a href="{{ '/' | relative_url }}#impressions">← home</a>
+            <a href="{{ '/' | relative_url }}">← home</a>
             {% for format in site.data.formats %}
             {% assign group = works | where: "category", format.id %}
             {% if group.size > 0 %}<a href="#{{ format.id }}">{{ format.label }} <small>{{ group.size }}</small></a>{% endif %}

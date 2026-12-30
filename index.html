@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/cards.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/shelf-index.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/song.css' | relative_url }}">
     <script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/carousels.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/home.js' | relative_url }}"></script>
@@ -24,15 +23,15 @@
             {% for shelf in site.data.shelves %}
             <a href="#{{ shelf.id }}">{{ shelf.title | escape }}</a>
             {% endfor %}
-            <a href="#impressions" title="my notes on other people’s work">impressions</a>
+            <a class="more" href="{{ '/impressions/' | relative_url }}">impressions <span aria-hidden="true">→</span></a>
             {% if site.preview %}<a class="drafts" href="{{ '/drafts/' | relative_url }}">unfinished <span aria-hidden="true">→</span></a>{% endif %}
-            <a class="archive" href="{{ '/archive/' | relative_url }}" title="all my writing and projects">full index <span aria-hidden="true">→</span></a>
+            <a href="{{ '/archive/' | relative_url }}" title="all my writing and projects">full index <span aria-hidden="true">→</span></a>
         </nav>
     </header>
 
     <main>
         {% include shelves.html %}
-        {% include impression-shelf.html %}
+        <a class="impressions-link" id="impressions" href="{{ '/impressions/' | relative_url }}">impressions <span aria-hidden="true">→</span></a>
     </main>
 
     {% include carousel-controls.html %}

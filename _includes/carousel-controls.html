@@ -3,20 +3,15 @@
         <h2 id="index-title">titles</h2>
         <button type="button" class="close-index" aria-label="Close list">×</button>
     </div>
-    <select class="format-filter" aria-label="Impressions category" hidden>
-        <option value="">all categories</option>
-        {% for format in site.data.formats %}
-        <option value="{{ format.id }}">{{ format.label }}</option>
-        {% endfor %}
-    </select>
     <div class="order">
-        <select aria-label="Card order">
-            <option value="original">default order</option>
-            <option value="category" hidden>by category</option>
-            <option value="newest">newest first</option>
-            <option value="oldest">oldest first</option>
-            <option value="random" hidden>shuffled</option>
-        </select>
+        <details>
+            <summary>default order</summary>
+            <div class="order-options" role="group" aria-label="Card order">
+                <button type="button" value="original" aria-pressed="true">default order</button>
+                <button type="button" value="newest" aria-pressed="false">newest first</button>
+                <button type="button" value="oldest" aria-pressed="false">oldest first</button>
+            </div>
+        </details>
         <button type="button" class="shuffle">shuffle</button>
     </div>
     <div class="position">
