@@ -13,16 +13,10 @@ permalink: /impressions/
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% if site.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <title>impressions · chiraag balu</title>
-    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/cards.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/shelf-index.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/impressions.css' | relative_url }}">
+    {% include carousel-assets.html %}
+    <link rel="stylesheet" href="{{ '/assets/impressions.css' | relative_url }}?v={{ revision }}">
     <link rel="stylesheet" href="{{ '/assets/song.css' | relative_url }}">
-    <script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/carousels.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/home.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/impressions.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/impressions.js' | relative_url }}?v={{ revision }}"></script>
 </head>
 <body class="home collection">
     <header class="masthead">

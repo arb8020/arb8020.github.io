@@ -1,0 +1,8 @@
+{% assign revision = site.time | date: '%s' %}
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ revision }}">
+    <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ revision }}">
+    <link rel="stylesheet" href="{{ '/assets/cards.css' | relative_url }}?v={{ revision }}">
+    <link rel="stylesheet" href="{{ '/assets/shelf-index.css' | relative_url }}?v={{ revision }}">
+    <script defer src="{{ '/assets/contents.js' | relative_url }}?v={{ revision }}"></script>
+    <script defer src="{{ '/assets/carousels.js' | relative_url }}?v={{ revision }}"></script>
+    <script defer src="{{ '/assets/home.js' | relative_url }}?v={{ revision }}"></script>
