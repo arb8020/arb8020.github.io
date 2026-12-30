@@ -20,3 +20,10 @@
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .local { color: #973f55; display: block; font: 12px/1.6 var(--font-mono); }
 [hidden] { display: none !important; }
+
+pre.highlight :is(.c, .c1, .cm, .cp, .cs) { color: #68675d; font-style: italic; }
+pre.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: #963452; }
+pre.highlight :is(.nf, .nc, .nd, .nn) { color: #31588a; }
+pre.highlight :is(.nb, .bp, .o, .si) { color: #74518f; }
+pre.highlight :is(.s, .s1, .s2, .sa, .sb, .sd, .se, .sh, .sr, .ss) { color: #216b54; }
+pre.highlight :is(.m, .mf, .mh, .mi, .mo, .il) { color: #975015; }
