@@ -1,14 +1,10 @@
-- id: selected
-  title: selected
-  cards: [state-spaces, a-handkerchief, loose-pieces, fingerprints-in-silicon, the-threshold]
-
 - id: technical
   title: technical
-  cards: [outlier-features, keeping-llm-code-honest, routing-sucks, state-spaces, webscraping-monads]
+  cards: [state-spaces, outlier-features, keeping-llm-code-honest, routing-sucks, webscraping-monads]
 
 - id: personal
   title: personal
-  cards: [december-writing-day-5, december-writing-day-6, december-writing-day-2, spectator-sport, december-writing-day-4, motivated-moment]
+  cards: [december-writing-day-5, december-writing-day-6, december-writing-day-2, spectator-sport, december-writing-day-4, motivated-moment, fingerprints-in-silicon]
 
 - id: fiction
   title: stories & poems
