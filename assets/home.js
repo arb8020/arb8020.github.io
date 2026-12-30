@@ -1,9 +1,7 @@
 let reading;
-let dwell;
 let dismiss;
 
 function showPreview(card) {
-    clearTimeout(dwell);
     clearTimeout(dismiss);
     if (reading === card || card?.hidden) return;
     reading?.classList.remove("reading");
@@ -16,17 +14,11 @@ function showPreview(card) {
 
 for (const card of document.querySelectorAll(".card")) {
     card.addEventListener("pointermove", event => {
-        if (event.pointerType !== "mouse") return;
-        clearTimeout(dismiss);
-        if (card === reading) return;
-        clearTimeout(dwell);
-        dwell = setTimeout(() => showPreview(card), reading ? 85 : 155);
+        if (event.pointerType === "mouse") showPreview(card);
     });
     card.addEventListener("pointerleave", event => {
-        clearTimeout(dwell);
-        if (event.pointerType === "mouse" && reading) {
-            clearTimeout(dismiss);
-            dismiss = setTimeout(() => showPreview(null), 155);
+        if (event.pointerType === "mouse" && reading === card) {
+            dismiss = setTimeout(() => showPreview(null), 80);
         }
     });
     card.addEventListener("focusin", event => {
@@ -53,7 +45,6 @@ function leavePreview(event) {
 }
 document.addEventListener("click", leavePreview);
 document.addEventListener("focusin", leavePreview);
-window.addEventListener("scroll", () => clearTimeout(dwell), { passive: true });
 
 const sectionMenu = document.querySelector(".sections");
 sectionMenu.open = desktop.matches;

@@ -117,6 +117,6 @@
     z-index: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .card { transition: height .19s ease-out, border-color .17s; }
-    .card-intro + :is(.window, .game) { transition: opacity .18s; }
+    .card { transition: height var(--preview-transition), border-color 90ms; }
+    .card-intro + :is(.window, .game) { transition: opacity 90ms; }
 }

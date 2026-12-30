@@ -43,6 +43,7 @@ body.home {
     --side: 142px;
     --card-height: clamp(350px, 42vh, 424px);
     --preview-height: var(--card-height);
+    --preview-transition: 110ms ease-out;
     max-width: calc(1160px + 2 * var(--side));
     margin: auto;
     padding: 32px var(--side) 90px;
@@ -114,7 +115,7 @@ body.home {
 .home:not(.collection) .shelf:has(.card.reading) { grid-template-rows: auto var(--card-height); }
 .shelf:has(.card.reading) .spine { --preview-height: var(--card-height); }
 @media (prefers-reduced-motion: no-preference) {
-    .home:not(.collection) .shelf { transition: grid-template-rows .19s ease-out; }
+    .home:not(.collection) .shelf { transition: grid-template-rows var(--preview-transition); }
 }
 .cards {
     position: relative;
