@@ -18,7 +18,6 @@ function selectSection(section) {
     if (active.hasAttribute("aria-current")) return;
     contents.querySelector("[aria-current]")?.removeAttribute("aria-current");
     active.setAttribute("aria-current", "location");
-    contents.dispatchEvent(new CustomEvent("sectionchange", { detail: section }));
     if (contents.scrollWidth > contents.clientWidth) {
         contents.scrollLeft = active.offsetLeft - (contents.clientWidth - active.offsetWidth) / 2;
     }

@@ -17,20 +17,17 @@
     <script defer src="{{ '/assets/home.js' | relative_url }}"></script>
 </head>
 <body class="home" id="top">
-    <header class="sidebar">
+    <header class="masthead">
         {% include identity.html %}
-        <nav class="contents" aria-label="Contents">
-            {% for shelf in site.data.shelves %}
-            <a href="#{{ shelf.id }}">{{ shelf.title | escape }}</a>
-            {% endfor %}
-            <a class="more" href="{{ '/impressions/' | relative_url }}">impressions <span aria-hidden="true">→</span></a>
-            {% if site.preview %}<a class="drafts" href="{{ '/drafts/' | relative_url }}">unfinished <span aria-hidden="true">→</span></a>{% endif %}
-            <a href="{{ '/archive/' | relative_url }}" title="all my writing and projects">full index <span aria-hidden="true">→</span></a>
-        </nav>
     </header>
 
     <main>
-        {% include shelves.html %}
+        <div class="shelves">
+            {% include section-menu.html label="Contents" %}
+            <div>
+                {% include shelves.html %}
+            </div>
+        </div>
         <a class="impressions-link" id="impressions" href="{{ '/impressions/' | relative_url }}">impressions <span aria-hidden="true">→</span></a>
     </main>
 

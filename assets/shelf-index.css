@@ -1,144 +1,94 @@
-.shelf-controls .show-index, .close-index { display: none; }
-#shelf-index {
-    box-sizing: border-box;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    width: auto;
-    max-width: none;
-    overflow: visible;
+.shelf-controls {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    color: var(--color-muted);
 }
-#shelf-index[open] { display: flex; flex-direction: column; }
-@media (min-width: 1080px) {
-    .home:has(#shelf-index[open]) {
-        grid-template-columns: clamp(160px, 13vw, 205px) minmax(0, 1fr) clamp(204px, 17vw, 268px);
-        gap: clamp(28px, 3vw, 52px);
-        max-width: 1700px;
-        padding-bottom: var(--top);
-    }
-    #shelf-index {
-        position: sticky;
-        inset: var(--top) auto auto;
-        max-height: calc(100dvh - var(--top) * 2);
-    }
-}
-#shelf-index .index-heading, .order, .position { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-#shelf-index .index-heading { min-height: 40px; }
-#shelf-index h2 { margin: 0; font: 400 24px/1.18 var(--font-title); letter-spacing: -.025em; }
-#shelf-index time { display: block; color: var(--color-muted); font: 11px var(--font-mono); margin-top: 4px; }
-#shelf-index button {
+.shelf-controls button {
     font: inherit;
     text-align: left;
     padding: 0;
     color: inherit;
     border: 0;
-    border-radius: 0;
     background: transparent;
     cursor: pointer;
 }
-.order { margin-top: 14px; min-height: 36px; color: var(--color-muted); font-size: 14px; }
-#shelf-index .shuffle, #shelf-index a { color: var(--color-accent); }
-#shelf-index .shuffle { padding: 6px 0 6px 8px; }
-#shelf-index .shuffle:hover { text-decoration: underline; text-underline-offset: 3px; }
-.order details { position: relative; }
-.order summary, .order button {
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-.order summary {
+.shelf-controls > button { font-size: 20px; width: 32px; height: 36px; text-align: center; }
+.shelf-controls button:disabled { opacity: .32; cursor: default; }
+.shelf-controls button:enabled:hover, .picker summary:hover, .picker[open] summary { color: var(--color-accent); }
+.picker { position: relative; }
+.picker summary {
     display: flex;
     align-items: center;
-    min-height: 36px;
     gap: 9px;
+    padding-inline: 6px;
+    min-height: 36px;
     list-style: none;
+    font: 13px var(--font-mono);
+    white-space: nowrap;
     cursor: pointer;
+    user-select: none;
 }
-.order summary::-webkit-details-marker { display: none; }
-.order summary::after {
+.picker summary::-webkit-details-marker { display: none; }
+.picker summary::after {
     content: "";
     width: 6px;
     height: 6px;
     border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
+    border-width: 0 1.4px 1.4px 0;
     transform: translateY(-2px) rotate(45deg);
 }
-.order details[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.order details[open] summary, .order summary:hover { color: var(--color-accent); }
-.order-options {
+.picker[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.title-list {
     position: absolute;
-    z-index: 1;
-    top: 100%;
-    left: 0;
-    min-width: 11em;
-    padding: 4px;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: min(310px, 100vw - 36px);
+    max-height: var(--menu-height);
+    padding: 6px;
     background: var(--color-surface);
     border: 1px solid var(--color-edge);
-    border-radius: 8px;
-    box-shadow: 0 4px 14px var(--color-shadow);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px var(--color-shadow);
     color: var(--color-ink);
+    font-size: 13px;
 }
-#shelf-index .order-options button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 36px;
-    padding-inline: 10px;
-    border-radius: 5px;
-}
-#shelf-index .order-options button:is(:hover, :focus-visible, :active) { background: var(--color-selected); }
-#shelf-index .order-options [aria-pressed="true"] { color: var(--color-accent); }
-.order-options [aria-pressed="true"]::after { content: "✓"; }
-.position { min-height: 36px; }
-.position input { min-width: 0; width: 100%; margin: 0; height: 34px; cursor: pointer; background: transparent; appearance: none; }
-.position input::-webkit-slider-runnable-track { background: var(--color-edge); height: 3px; border-radius: 3px; }
-.position input::-moz-range-track { background: var(--color-edge); height: 3px; }
-.position input::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%; background: var(--color-accent); }
-.position input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--color-accent); }
-.position output { font: 12px var(--font-mono); color: var(--color-muted); white-space: nowrap; }
-#shelf-index ol {
+.above .title-list { top: auto; bottom: calc(100% + 4px); }
+.order { display: flex; flex-shrink: 0; justify-content: space-between; gap: 2px; font-size: 12px; padding: 2px 2px 7px; border-bottom: 1px solid var(--color-edge); }
+.order button { text-align: center; color: var(--color-muted); min-height: 32px; padding-inline: 9px; border-radius: 5px; }
+.order [aria-pressed="true"] { color: var(--color-accent); background: var(--color-selected); }
+.title-list ol {
     position: relative;
-    margin: 8px 0 0;
+    min-height: 0;
+    max-height: min(335px, 40dvh);
+    margin: 5px 0 0;
     padding: 0;
     list-style: none;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-faint) transparent;
-    overscroll-behavior-y: contain;
 }
-#shelf-index li { display: flex; align-items: baseline; border-top: 1px solid var(--color-edge); }
-#shelf-index li button { flex: 1; font-size: 14px; line-height: 1.42; padding-block: 12px; text-wrap: pretty; overflow-wrap: anywhere; }
-#shelf-index li button[aria-current] { color: var(--color-accent); font-weight: 600; }
-#shelf-index li :is(button, a):hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
-#shelf-index li a { text-align: center; min-width: 34px; padding: 10px 0 10px 8px; }
-#shelf-index :focus-visible { outline-offset: -2px; }
-@media (max-width: 1079px) {
-    .shelf-controls .show-index {
-        display: block;
-        border: 0;
-        width: auto;
-        margin-right: 6px;
-        color: var(--color-accent);
-        font-size: 14px;
-        white-space: nowrap;
-    }
-    #shelf-index {
-        position: fixed;
-        inset: auto 10px max(10px, env(safe-area-inset-bottom));
-        max-width: 480px;
-        max-height: min(78dvh, 650px);
-        margin-inline: auto;
-        padding: 16px 18px 12px;
-        background: var(--color-surface);
-        border: 1px solid var(--color-edge);
-        border-radius: 14px;
-    }
-    #shelf-index::backdrop { background: rgb(35 30 23 / .27); }
-    #shelf-index .close-index { display: block; text-align: center; height: 42px; width: 42px; font-size: 24px; }
-    .order { margin-top: 0; font-size: 16px; }
-    .order summary, #shelf-index .order-options button, #shelf-index .shuffle, .position { min-height: 44px; }
-    #shelf-index li button { font-size: 16px; }
-    #shelf-index li a { min-width: 44px; }
+.title-list li { display: flex; align-items: stretch; border-radius: 5px; }
+.title-list li:is(:hover, :focus-within) { background: var(--color-selected); }
+.title-list li button { flex: 1; line-height: 1.45; padding: 9px 5px 9px 10px; text-wrap: pretty; overflow-wrap: anywhere; }
+.title-list li button[aria-current] { color: var(--color-accent); font-weight: 600; }
+.title-list li a { display: grid; place-items: center; width: 36px; color: var(--color-accent); font-size: 14px; }
+.title-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.title-list :focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (min-width: 1080px) {
+    .shelf:not(:hover, :focus-within, :has(.picker[open])) .shelf-controls > button { opacity: 0; }
+}
+@media (max-width: 1079px), (pointer: coarse) {
+    .shelf:has(.picker[open]) { position: relative; z-index: 2; }
+    .title-list { font-size: 13.5px; }
+    .title-list li button, .picker summary, .order button { min-height: 44px; }
+    .title-list li a { width: 44px; }
+}
+@media (max-width: 680px) {
+    .shelf-controls > button { display: none; }
+    .picker summary { padding-right: 3px; font-size: 12px; }
 }

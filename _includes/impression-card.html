@@ -1,7 +1,5 @@
 <article class="card impression" id="{{ work.slug }}" aria-label="{{ work.title | escape }}" data-kind="{{ work.category }}" data-tags="{{ work.tags | join: ' ' }}" data-date="{{ work.added | date_to_xmlschema }}">
-    <a class="card-head" href="{{ work.url | relative_url }}" aria-label="Open notes on {{ work.title | escape }}">
-        <span>{{ work.category }}</span><span>full page ↗</span>
-    </a>
+    <a class="card-head" href="{{ work.url | relative_url }}" aria-label="Open notes on {{ work.title | escape }}">↗</a>
     <div class="window prose" tabindex="0" role="group" aria-label="Notes on {{ work.title | escape }}">
         {% if work.category == 'song' %}
         {% include song.html song=work %}

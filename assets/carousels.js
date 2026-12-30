@@ -1,13 +1,5 @@
-const indexPanel = document.querySelector("#shelf-index");
-const indexList = indexPanel.querySelector("ol");
-const indexItem = document.querySelector("#index-item");
-const order = indexPanel.querySelector(".order details");
-const orderLabel = order.querySelector("summary");
-const orderOptions = [...order.querySelectorAll("button")];
-const slider = indexPanel.querySelector("input");
-const compact = matchMedia("(max-width: 1079px)");
 const controlsTemplate = document.querySelector("#shelf-controls");
-let activeRow;
+const indexItem = document.querySelector("#index-item");
 
 function shuffled(cards) {
     const result = [...cards];
@@ -33,36 +25,50 @@ class Carousel {
         this.track.id = section.id + "-cards";
 
         const controls = controlsTemplate.content.firstElementChild.cloneNode(true);
-        const [browse, previous, next] = controls.children;
+        this.picker = controls.querySelector(".picker");
+        this.count = this.picker.querySelector("summary");
+        this.list = this.picker.querySelector("ol");
+        this.orderOptions = controls.querySelectorAll(".order button");
+        const previous = controls.querySelector(".previous");
+        const next = controls.querySelector(".next");
         for (const button of [previous, next]) button.setAttribute("aria-controls", this.track.id);
         section.querySelector(".shelf-heading").append(controls);
-        browse.setAttribute("aria-label", "List and sort " + this.name);
-        browse.onclick = () => {
-            selectSection(section);
-            indexPanel.showModal();
-            updatePosition();
-        };
+        this.picker.addEventListener("toggle", () => {
+            if (this.picker.open) this.showTitles();
+        });
+        this.picker.addEventListener("keydown", event => this.browseTitles(event));
+        for (const option of this.orderOptions) option.onclick = () => this.sort(option.value);
         previous.onclick = () => this.step(-1);
         next.onclick = () => this.step(1);
         this.updateArrows = () => {
             const end = this.track.scrollWidth - this.track.clientWidth;
-            browse.hidden = this.cards.length < 2;
-            previous.disabled = this.track.scrollLeft < 1;
-            next.disabled = this.track.scrollLeft >= end - 1;
+            previous.disabled = this.current === 0;
+            next.disabled = this.current === this.cards.length - 1;
             previous.hidden = next.hidden = end <= 1;
         };
+        this.updateCount();
         new ResizeObserver(this.updateArrows).observe(this.track);
-        this.track.addEventListener("scroll", this.updateArrows, { passive: true });
-        this.track.addEventListener("scrollend", () => this.syncPosition());
+        let settling;
+        this.track.addEventListener("scroll", () => {
+            clearTimeout(settling);
+            settling = setTimeout(() => this.syncPosition(), 100);
+        }, { passive: true });
         this.track.addEventListener("keydown", event => this.navigateWithKeys(event));
 
         let hover;
-        section.addEventListener("pointerenter", event => {
-            if (event.pointerType === "mouse") hover = setTimeout(() => {
+        const endHover = () => {
+            clearTimeout(hover);
+            hover = null;
+        };
+        section.addEventListener("pointermove", event => {
+            if (event.pointerType !== "mouse" || hover) return;
+            hover = setTimeout(() => {
                 if (!section.hidden) selectSection(section);
+                hover = null;
             }, 130);
         });
-        section.addEventListener("pointerleave", () => clearTimeout(hover));
+        window.addEventListener("scroll", endHover, { passive: true });
+        section.addEventListener("pointerleave", endHover);
         section.addEventListener("focusin", event => {
             selectSection(section);
             const card = event.target.closest(".card");
@@ -93,8 +99,7 @@ class Carousel {
         this.section.hidden = this.cards.length === 0;
         if (this.section.hidden) return;
         this.jump(0, "instant");
-        if (activeRow === this) showIndex(this);
-        this.updateArrows();
+        if (this.picker.open) this.showTitles();
     }
 
     jump(i, behavior = "auto") {
@@ -105,18 +110,16 @@ class Carousel {
     }
 
     step(direction) {
-        const x = this.track.scrollLeft + this.cards[0].offsetLeft;
-        const i = direction > 0
-            ? this.cards.findIndex(card => card.offsetLeft > x + 2)
-            : this.cards.findLastIndex(card => card.offsetLeft < x - 2);
-        if (i !== -1) this.jump(i);
+        const i = this.current + direction;
+        if (this.cards[i]) this.jump(i);
     }
 
     highlight(i) {
         this.track.querySelector(".current")?.classList.remove("current");
         this.current = i;
         this.cards[i].classList.add("current");
-        if (this === activeRow) updatePosition();
+        this.updateCount();
+        this.updateArrows();
     }
 
     syncPosition() {
@@ -143,105 +146,73 @@ class Carousel {
         this.cards[i].querySelector(".card-head").focus({ preventScroll: true });
         this.jump(i);
     }
-}
 
-function showIndex(row) {
-    activeRow = row;
-    indexPanel.querySelector("h2").textContent = row.name;
-    order.open = false;
-    const selected = orderOptions.find(option => option.value === row.order);
-    orderLabel.textContent = selected?.textContent ?? "shuffled";
-    for (const option of orderOptions) {
-        option.setAttribute("aria-pressed", option === selected);
+    updateCount() {
+        this.picker.hidden = this.cards.length < 2;
+        this.count.textContent = (this.current + 1) + " / " + this.cards.length;
+        this.count.setAttribute("aria-label", this.name + ", card " + (this.current + 1) + " of " + this.cards.length + ". Browse titles and sort");
+        if (!this.picker.open) return;
+        this.list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        this.list.children[this.current]?.firstElementChild.setAttribute("aria-current", "true");
     }
-    order.parentElement.hidden = row.cards.length < 2;
-    slider.parentElement.hidden = row.cards.length < 2;
-    slider.max = row.cards.length;
-    const showDates = row.order !== "random" && row.cards.some(card =>
-        card.dataset.date.slice(0, 10) !== row.cards[0].dataset.date.slice(0, 10));
-    const items = row.cards.map((card, i) => {
-        const item = indexItem.content.firstElementChild.cloneNode(true);
-        const title = card.getAttribute("aria-label");
-        const [jump, link] = item.children;
-        jump.textContent = title;
-        jump.setAttribute("aria-label", "Show " + title);
-        if (showDates) {
-            const stamp = document.createElement("time");
-            stamp.dateTime = card.dataset.date.slice(0, 10);
-            stamp.textContent = stamp.dateTime;
-            jump.append(stamp);
+
+    browseTitles(event) {
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        event.preventDefault();
+        if (!this.picker.open) {
+            this.picker.addEventListener("toggle", () => {
+                this.list.querySelector("[aria-current]")?.focus();
+            }, { once: true });
+            this.picker.open = true;
+            return;
         }
-        jump.onclick = () => {
-            if (compact.matches) indexPanel.close();
-            row.jump(i);
-            const bounds = row.section.getBoundingClientRect();
-            const top = getComputedStyle(contents).position === "sticky" ? contents.offsetHeight : 0;
-            if (bounds.top < top || bounds.bottom > innerHeight) {
-                row.section.scrollIntoView({ block: "start" });
-            }
-        };
-        link.href = card.querySelector(".card-head").href;
-        link.setAttribute("aria-label", "Open " + title);
-        return item;
-    });
-    indexList.replaceChildren(...items);
-    indexList.scrollTop = 0;
-    updatePosition();
-}
+        const buttons = [...this.list.querySelectorAll("button")];
+        const index = buttons.indexOf(event.target);
+        const next = index === -1 ? this.current : index + (event.key === "ArrowDown" ? 1 : -1);
+        buttons.at(next % buttons.length).focus();
+    }
 
-function updatePosition() {
-    const i = activeRow.current;
-    const item = indexList.children[i];
-    if (!item || activeRow.section.hidden) return;
-    indexList.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    item.firstElementChild.setAttribute("aria-current", "true");
-    slider.value = i + 1;
-    slider.setAttribute("aria-valuetext", activeRow.cards[i].getAttribute("aria-label"));
-    indexPanel.querySelector("output").textContent = (i + 1) + " / " + activeRow.cards.length;
-    if (item.offsetTop < indexList.scrollTop) indexList.scrollTop = item.offsetTop;
-    const bottom = item.offsetTop + item.offsetHeight;
-    if (bottom > indexList.scrollTop + indexList.clientHeight) indexList.scrollTop = bottom - indexList.clientHeight;
-}
+    showTitles() {
+        const items = this.cards.map((card, i) => {
+            const item = indexItem.content.firstElementChild.cloneNode(true);
+            const title = card.getAttribute("aria-label");
+            const [jump, link] = item.children;
+            jump.textContent = title;
+            jump.onclick = () => {
+                this.picker.open = false;
+                this.count.focus({ preventScroll: true });
+                this.jump(i);
+                const bounds = this.section.getBoundingClientRect();
+                if (bounds.top < 0 || bounds.bottom > innerHeight) this.section.scrollIntoView();
+            };
+            link.href = card.querySelector(".card-head").href;
+            link.setAttribute("aria-label", "Open " + title);
+            return item;
+        });
+        this.list.replaceChildren(...items);
+        for (const option of this.orderOptions) {
+            option.setAttribute("aria-pressed", option.value === this.order);
+        }
+        this.updateCount();
+        this.placeTitles();
+        const selected = items[this.current];
+        this.list.scrollTop = selected.offsetTop - (this.list.clientHeight - selected.offsetHeight) / 2;
+    }
 
-function positionIndex() {
-    if (indexPanel.open) indexPanel.close();
-    if (!compact.matches) indexPanel.open = true;
-    updatePosition();
+    placeTitles() {
+        this.picker.style.removeProperty("--menu-height");
+        const bounds = this.count.getBoundingClientRect();
+        const below = innerHeight - bounds.bottom - 16;
+        const above = bounds.top - 16;
+        const openAbove = below < this.list.parentElement.offsetHeight && above > below;
+        this.picker.classList.toggle("above", openAbove);
+        this.picker.style.setProperty("--menu-height", (openAbove ? above : below) + "px");
+    }
 }
 
 const rows = new Map(sections.map(section => [section, new Carousel(section)]));
-contents.addEventListener("sectionchange", event => showIndex(rows.get(event.detail)));
-for (const option of orderOptions) {
-    option.onclick = () => {
-        activeRow.sort(option.value);
-        orderLabel.focus({ preventScroll: true });
-    };
-}
-order.onkeydown = event => {
-    if (event.key === "Escape" && order.open) {
-        event.preventDefault();
-        order.open = false;
-        orderLabel.focus();
+window.addEventListener("resize", () => {
+    for (const row of rows.values()) {
+        if (row.picker.open) row.placeTitles();
     }
-    if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
-    event.preventDefault();
-    order.open = true;
-    const current = orderOptions.indexOf(event.target);
-    const next = event.key === "ArrowDown" ? current + 1 : Math.max(0, current) - 1;
-    orderOptions.at(next % orderOptions.length).focus();
-};
-function dismissOrder(event) {
-    if (order.open && !order.contains(event.target)) order.open = false;
-}
-document.addEventListener("pointerdown", dismissOrder);
-document.addEventListener("focusin", dismissOrder);
-indexPanel.addEventListener("close", () => { order.open = false; });
-indexPanel.querySelector(".shuffle").onclick = () => activeRow.sort("random");
-slider.oninput = () => activeRow.jump(Number(slider.value) - 1, "instant");
-indexPanel.querySelector(".close-index").onclick = () => indexPanel.close();
-indexPanel.onclick = event => {
-    if (compact.matches && event.target === indexPanel && !indexPanel.matches(":hover")) indexPanel.close();
-};
-showIndex(rows.get(document.querySelector(contents.querySelector("[aria-current]").hash)));
-compact.addEventListener("change", positionIndex);
-positionIndex();
+});

@@ -25,15 +25,9 @@ permalink: /impressions/
     <script defer src="{{ '/assets/impressions.js' | relative_url }}"></script>
 </head>
 <body class="home collection">
-    <header class="sidebar">
+    <header class="masthead">
         {% include identity.html %}
-        <nav class="contents" aria-label="Browse impressions">
-            <a href="{{ '/' | relative_url }}">← home</a>
-            {% for format in site.data.formats %}
-            {% assign group = works | where: "category", format.id %}
-            {% if group.size > 0 %}<a href="#{{ format.id }}">{{ format.label }} <small>{{ group.size }}</small></a>{% endif %}
-            {% endfor %}
-        </nav>
+        <a class="home-link" href="{{ '/' | relative_url }}">← home</a>
     </header>
     <main>
         <header class="collection-heading">
@@ -51,7 +45,12 @@ permalink: /impressions/
         </div>
         <button type="button" class="clear-filters" hidden>clear filters</button>
         <p class="empty" role="status" hidden>nothing matches.</p>
-        {% include impression-groups.html %}
+        <div class="shelves">
+            {% include section-menu.html label="Browse impressions" works=works %}
+            <div>
+                {% include impression-groups.html %}
+            </div>
+        </div>
     </main>
     {% include carousel-controls.html %}
 </body>

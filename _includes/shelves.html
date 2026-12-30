@@ -8,18 +8,13 @@
     <div class="cards">
         {% assign cards = newest_first | where_exp: "card", "shelf.cards contains card.slug" %}
         {% for card in cards %}
-        {% assign kind = card.kind | default: card.category | default: "research note" %}
-        {% if card.series %}{% assign kind = "december writing" %}{% endif %}
         {% if card.url %}
             {% assign url = card.url | relative_url %}
         {% else %}
             {% capture url %}{{ site.arcade_url }}/games/{{ card.slug }}/{% endcapture %}
         {% endif %}
         <article class="card" aria-label="{{ card.title | escape }}" data-date="{{ card.date | date_to_xmlschema }}">
-            <a class="card-head" href="{{ url }}" aria-label="Open {{ card.title | escape }}">
-                <span>{{ kind | escape }}</span>
-                <span>{% if card.url %}open{% else %}play{% endif %} ↗</span>
-            </a>
+            <a class="card-head" href="{{ url }}" aria-label="Open {{ card.title | escape }}">↗</a>
             {% if card.content %}
             <div class="window prose" tabindex="0" role="group" aria-label="Read {{ card.title | escape }} in {{ shelf.title | escape }}">
                 <h3><a href="{{ url }}">{{ card.title | escape }}</a></h3>

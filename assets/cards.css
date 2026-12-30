@@ -3,28 +3,29 @@
 .card {
     display: flex;
     flex-direction: column;
-    height: clamp(300px, 40vh, 388px);
+    height: var(--card-height);
     background: var(--color-surface);
-    border: 1px solid #dcd7cd;
-    border-radius: 8px;
+    border: 1px solid #ded9cf;
+    border-radius: 7px;
     position: relative;
     overflow: hidden;
 }
 .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    border-bottom: 1px solid var(--color-edge);
-    color: var(--color-muted);
-    font: 11px/1.4 var(--font-mono);
-    padding: 10px 16px;
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 31px;
+    font: 17px/1 var(--font-body);
+    color: var(--color-accent);
 }
-.card-head span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-head span:last-child { color: var(--color-accent); white-space: nowrap; }
-.card-head:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.card-head:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card a:focus-visible { outline-offset: -3px; }
 .card h3:first-child {
+    padding-right: 22px;
     font: 400 24px/1.17 var(--font-title);
     margin: 0 0 15px;
     letter-spacing: -.025em;
@@ -36,10 +37,10 @@
     overflow: hidden;
     scrollbar-width: thin;
     scrollbar-color: var(--color-faint) transparent;
-    mask-image: linear-gradient(black calc(100% - 42px), transparent);
+    mask-image: linear-gradient(black calc(100% - 22px), transparent);
 }
 .prose {
-    padding: 16px 18px 20px;
+    padding: 18px 19px 22px;
     font: 14px/1.58 var(--font-body);
     overflow-wrap: anywhere;
 }
@@ -61,7 +62,8 @@
     display: block;
     border: 0;
     width: 115%;
-    height: 115%;
+    height: calc(115% + 64px);
+    margin-top: -51px;
     transform: scale(.87);
     transform-origin: top left;
     pointer-events: none;
@@ -69,12 +71,13 @@
 .card:is(.reading, :focus-within) .window, .window.at-end { mask-image: none; }
 .card:is(.reading, :focus-within) .prose { overflow-y: auto; }
 .card:is(.reading, :focus-within) iframe { pointer-events: auto; }
-.card:is(.reading, :focus-within, :hover) { border-color: var(--color-faint); }
+.card:is(.reading, :focus-within, :hover) { border-color: #aaa496; }
 .game { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.game h3:first-child { margin: 16px 18px 15px; }
+.game h3:first-child { margin: 19px 21px 14px; }
 .game img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
 
-.card.current { border-color: var(--color-accent); }
+.card.current { border-color: #87a9a3; }
+.card:has(.embedded) { background: var(--color-bg); }
 .impression .prose { overflow-y: auto; }
 .impression .prose .credit { margin-top: -6px; color: var(--color-muted); font-size: 13px; }
 .thoughts > :first-child { margin-top: 0; }

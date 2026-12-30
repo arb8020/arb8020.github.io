@@ -17,8 +17,7 @@
     min-width: 0;
 }
 .filters select { cursor: pointer; }
-.collection:has(.empty:not([hidden])) #shelf-index { display: none; }
-@media (min-width: 821px) {
+@media (min-width: 1080px) {
     .collection .contents a { justify-content: space-between; width: 8em; }
     .collection .contents a:first-child { margin-bottom: 16px; }
 }
