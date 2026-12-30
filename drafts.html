@@ -1,55 +1,17 @@
 ---
+layout: post
+title: unfinished
+permalink: /drafts/
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>drafts - arb8020</title>
-    <style>
-        body {
-            font-family: 'Menlo', 'Courier New', monospace;
-            line-height: 1.4;
-            margin: 0;
-            padding: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: #f5f5f5;
-        }
-        h1, h2 {
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        a {
-            color: #000;
-            text-decoration: underline;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-            margin-top: 5px;
-        }
-        li {
-            margin-bottom: 5px;
-        }
-        li::before {
-            content: "- ";
-        }
-    </style>
-</head>
-<body>
-    <h1>drafts / work in progress</h1>
-    
-    <p><a href="{{ '/' | relative_url }}">← back to home</a></p>
-    
-    <p>incomplete thoughts and works in progress.</p>
-    
-    <ul>
-    {% for draft in site.drafts %}
-        <li><a href="{{ draft.url | relative_url }}">{{ draft.title }}</a></li>
+<h2>games &amp; experiments</h2>
+<ul>
+    <li><a href="{{ site.arcade_url }}/games/last-mile/">Last Mile</a></li>
+    <li><a href="{{ site.arcade_url }}/games/playcall/">Playcall</a></li>
+    <li><a href="{{ '/pokemon-soundscape.html' | relative_url }}">Pokémon encounter soundscape</a> <small>needs the local proxy</small></li>
+</ul>
+<h2>drafts</h2>
+<ul>
+    {% for draft in site.draft-posts reversed %}
+    <li><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></li>
     {% endfor %}
-    </ul>
-</body>
-</html>
+</ul>

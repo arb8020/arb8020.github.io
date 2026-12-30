@@ -1,0 +1,19 @@
+- id: selected
+  title: selected
+  cards: [state-spaces, a-handkerchief, loose-pieces, fingerprints-in-silicon, the-threshold]
+
+- id: technical
+  title: technical
+  cards: [outlier-features, keeping-llm-code-honest, routing-sucks, state-spaces, webscraping-monads]
+
+- id: personal
+  title: personal
+  cards: [december-writing-day-5, december-writing-day-6, december-writing-day-2, spectator-sport, december-writing-day-4, motivated-moment]
+
+- id: fiction
+  title: stories & poems
+  cards: [the-threshold, a-handkerchief, attention, nostalgia]
+
+- id: games
+  title: games
+  cards: [loose-pieces, slope-school, lane-lab]

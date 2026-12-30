@@ -54,9 +54,9 @@ raise NotImplementedError()
 
 [^1]: see [SWE-Chat](https://arxiv.org/pdf/2604.20779) for more on this
 
-<blockquote class="twitter-tweet"><a href="https://x.com/FactoryAI/status/2061862733126275549"></a></blockquote>
+<blockquote class="twitter-tweet"><a href="https://x.com/FactoryAI/status/2061862733126275549">post by @FactoryAI ↗</a></blockquote>
 
-<blockquote class="twitter-tweet"><a href="https://x.com/brian_armstrong/status/2070670644577280109"></a></blockquote>
+<blockquote class="twitter-tweet"><a href="https://x.com/brian_armstrong/status/2070670644577280109">post by @brian_armstrong ↗</a></blockquote>
 
-<blockquote class="twitter-tweet"><a href="https://x.com/thdxr/status/2069024649166602417"></a></blockquote>
+<blockquote class="twitter-tweet"><a href="https://x.com/thdxr/status/2069024649166602417">post by @thdxr ↗</a></blockquote>
 

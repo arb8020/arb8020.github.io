@@ -3,6 +3,7 @@ layout: review
 title: "steins gate"
 slug: steins-gate
 category: anime
+source_url: "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"
 ---
 
 overall: 4/5

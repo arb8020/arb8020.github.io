@@ -3,6 +3,7 @@ layout: review
 title: "ping pong"
 slug: ping-pong
 category: anime
+source_url: "https://www.crunchyroll.com/series/GRJQV0N3Y/ping-pong-the-animation"
 ---
 
 ep 1

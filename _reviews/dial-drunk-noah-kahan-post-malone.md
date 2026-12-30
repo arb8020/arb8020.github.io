@@ -1,8 +1,10 @@
 ---
 layout: review
-title: "dial drunk - noah kahan post malone"
+title: "dial drunk"
+creator: "noah kahan post malone"
 slug: dial-drunk-noah-kahan-post-malone
 category: song
+source_url: "https://music.apple.com/us/album/dial-drunk/1696597422?i=1696597425"
 ---
 
 as someone who's called an ex drunk before ... this is a good song

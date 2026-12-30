@@ -1,8 +1,10 @@
 ---
 layout: review
-title: "all of the lights - kanye west"
+title: "all of the lights"
+creator: "kanye west"
 slug: all-of-the-lights-kanye-west
 category: song
+source_url: "https://music.apple.com/us/album/all-of-the-lights/1443160553?i=1443160568"
 ---
 
 something about this song is so like ... washes over you. kinda like runaway. 

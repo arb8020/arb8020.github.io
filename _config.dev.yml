@@ -1,0 +1,8 @@
+preview: true
+destination: _preview
+arcade_url: http://127.0.0.1:4180
+include: [drafts.html, pokemon-soundscape.html]
+collections:
+  draft-posts:
+    output: true
+    permalink: /drafts/:slug/

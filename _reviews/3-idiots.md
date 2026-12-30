@@ -3,6 +3,7 @@ layout: review
 title: "3 idiots"
 slug: 3-idiots
 category: movie
+source_url: "https://vinodchoprafilms.com/movies/3-idiots/"
 ---
 
 first half of the movie was really good

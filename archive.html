@@ -1,0 +1,65 @@
+---
+permalink: /archive/
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if site.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    <title>archive · chiraag balu</title>
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/archive.css' | relative_url }}">
+    <script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
+</head>
+<body>
+    <header class="sidebar">
+        {% include identity.html %}
+        <nav class="contents" aria-label="Archive">
+            <a href="{{ '/' | relative_url }}">← home</a>
+            <a href="#writing">writing</a>
+            <a href="#research">research notes</a>
+            <a href="#projects">games &amp; tools</a>
+            <a class="archive" href="{{ '/impressions/' | relative_url }}">impressions →</a>
+        </nav>
+    </header>
+    <main>
+        <header class="shelf-heading"><h2>archive</h2></header>
+        <section id="writing">
+            <h3>writing <a href="{{ '/december-writing/' | relative_url }}">december series →</a></h3>
+            {% for post in site.posts %}
+            {% unless post.category == "collection" %}
+            <a href="{{ post.url | relative_url }}">
+                <span>{{ post.title | escape }}</span>
+                <small>{{ post.category | default: "december writing" }}</small>
+                <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" | downcase }}</time>
+            </a>
+            {% endunless %}
+            {% endfor %}
+        </section>
+        <section id="research">
+            <h3>research notes</h3>
+            {% assign spaces = site.data.cards.state-spaces %}
+            <a href="{{ spaces.url }}"><span>{{ spaces.title }} ↗</span><small>in progress</small></a>
+            {% assign notes = site.research-notes | sort: "date" | reverse %}
+            {% for note in notes %}
+            <a href="{{ note.url | relative_url }}">
+                <span>{{ note.title | escape }}</span>
+                <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%b %d, %Y" | downcase }}</time>
+            </a>
+            {% endfor %}
+        </section>
+        <section id="projects">
+            <h3>games &amp; tools <a href="{{ site.arcade_url }}/">arcade ↗</a></h3>
+            {% assign arcade = site.data.shelves | where: "id", "games" | first %}
+            {% for slug in arcade.cards %}
+            <a href="{{ site.arcade_url }}/games/{{ slug }}/">
+                <span>{{ site.data.cards[slug].title | escape }} ↗</span><small>game</small>
+            </a>
+            {% endfor %}
+            <a href="https://github.com/arb8020/optimizing-matmul-exercises"><span>CUDA matmul optimization ↗</span><small>exercises</small></a>
+        </section>
+    </main>
+</body>
+</html>

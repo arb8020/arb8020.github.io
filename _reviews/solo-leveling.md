@@ -3,6 +3,7 @@ layout: review
 title: "solo leveling"
 slug: solo-leveling
 category: anime
+source_url: "https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling"
 ---
 
 overall: 3.5

@@ -1,0 +1,21 @@
+:root {
+    --color-bg: #f4f1ea;
+    --color-surface: #fbfaf6;
+    --color-ink: #1f1d1a;
+    --color-muted: #625d55;
+    --color-edge: #e3ddd2;
+    --color-faint: #a8a196;
+    --color-selected: #e9e4da;
+    --color-accent: #2f6b67;
+    --color-shadow: rgba(60, 45, 30, .12);
+    --font-title: "Iowan Old Style", Palatino, Georgia, serif;
+    --font-body: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: 16px/1.5 var(--font-body);
+}
+
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.local { color: #973f55; display: block; font: 12px/1.6 var(--font-mono); }

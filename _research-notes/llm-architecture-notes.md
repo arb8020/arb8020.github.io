@@ -5,13 +5,13 @@ date: 2024-10-15
 slug: llm-architecture-discovery-fiction
 ---
 
-# architecture
+## architecture
 
-## computation/thinking layers
+### computation/thinking layers
 
-## attention
+### attention
 
-### multi head attention
+#### multi head attention
 
 when we write or speak, we weigh different parts of the sentence so far to figure out what to say next.
 as an example: if we were continuing the sentence: 'the boy is eating a blue'
@@ -49,7 +49,7 @@ note that we don't add new parameters! the size of each head's embedding dimensi
 we create these heads simply by splitting up the initial (embed_dim, embed_dim) matrix, and concatenating the results later
 so the top half might end up being the syntactic part of attention, the bottom half might end up being the semantic part of attention, etc
 
-### kv caching
+#### kv caching
 
 attention is great while we train a model: for a given window, we process attention over an entire sequence at a time
 since we're evaluating a full sequence at a time, we can parallelize the operation and mask things out as necessary to avoid forward-looking behavior when undesirable
@@ -60,7 +60,7 @@ these key/value vectors won't change, so to save on computational load, we store
 when we run each new forward pass, we can load in the old K/V vectors, compute the new ones, and store them for the next forward pass
 in this manner, we trade memory for faster compute during inference
 
-### grouped query attention
+#### grouped query attention
 
 while we get to save a lot of compute, we still need a lot of memory during inference to maintain the kv cache
 for standard multi head attention, this means key and value vectors for each layer, for each head
@@ -74,7 +74,7 @@ in standard multi head attention, n_kv_heads is just n_heads, as each head gets 
 and in multi query attention, n_kv_heads is equal to 1, as there's just one set of key/value vectors across all heads
 in grouped query attention, n_kv_heads must a divisor of n_heads - and we can use multi query or multi head attention as described above, so this is a backwards-compatible improvement to multi head attention
 
-### feedforward/fully connected network
+#### feedforward/fully connected network
 
 while the attention mechanism is powerful, giving us the context of what tokens to pay attention to
 we currently still just have a fancy n-gram model, we haven't added anything beyond adds/multiplications
@@ -86,7 +86,7 @@ so now we have a neat little cycle we apply over and over again
 learn relations between tokens -> learn about each token's meaning
 so we combine both cross-token interaction, and the power of deep learning
 
-### swiglu
+#### swiglu
 
 our gelu activation feedforward network only applies a nonlinearity in one step (after projecting into the 4x embed_dim space)
 but deep networks like ours have a decent amount of sources of instability
@@ -110,7 +110,7 @@ interestingly, using sigmoid(x) * x is kind of like self attention, the input it
 as for intuitions on why this performs better empirically, noam shazeer literally says the following in the paper where he introduced using SwiGLU in transformers:
 "we offer no explanation as to why these architectures seem to work; we attribute their success, as all else, to divine benevolence"
 
-## activation functions
+### activation functions
 
 what really is an activation function?
 we came up with them when we realized that the almighty 'draw a line through your data' couldn't solve everything
@@ -125,9 +125,9 @@ we also have the activation function gelu in this codebase
 and i wish i had a cool intuitive reason for why its used, but the people who wrote the GPT-2 paper literally just said it worked better empirically
 could expand on this in the future
 
-## regularlization and normalization
+### regularlization and normalization
 
-### layer norm
+#### layer norm
 
 the repeated application of the attention and feedforward layers doesn't give the model a chance to 'recalibrate' so to speak, in between processing steps
 mathematically, we might be getting some weirdly skewed or shifted values from one layer, and we propagate that skew or whatever it is immediately
@@ -135,14 +135,14 @@ so we just take our distribution from the most recent layer, and we normalize it
 we also allow the model to take an affine transformation (scale/shift) on that distribution, in case something different works better for the model
 this has been found to smooth out the loss surface and make it easier for the model to learn
 
-### rms norm
+#### rms norm
 
 some researchers realized that layer norm is cool but honestly most of the value comes from the re-scaling to some learnable gamma, not the re-centering
 so they scaled the inputs using the root mean square, effectively re-scaling without re-centering, and saving computational resources
 and kept around the learnable scale parameter gamma
 empirically was proven to be computationally cheaper and retained performance, so is now frequently used over layer norm
 
-### residual connections
+#### residual connections
 
 you may have noticed these models are quite deep and large
 one might wonder, why not just make these models deeper and larger?
@@ -178,9 +178,9 @@ this makes training a deep model way smoother
 
 we call this trick a 'residual connection'
 
-## loss
+### loss
 
-### softmax
+#### softmax
 
 next token prediction is basically a classification task
 suppose we had to pick between [red, green, blue] in some computer vision model
@@ -231,7 +231,7 @@ mathematically, our function is invariant to any shifts (can you prove this)
 so we can just subtract the largest value from every value
 to get a numerically stable softmax
 
-### cross entropy loss
+#### cross entropy loss
 
 in order to actually calculate the loss function between some true p(x) and our predicted q(x)
 we basically take that entropy function
@@ -241,16 +241,16 @@ C = -sum(p(x) * log(q(x)))
 this is known as 'cross-entropy', as its the entropy 'across' two distributions
 note that we choose to put the log transform on our q distribution bc log(0) is not stable
 
-### perplexity
+#### perplexity
 
 while we use cross entropy loss to train the model, its not as easily human-interpretable
 since cross-entropy is log transformed, the differences in uncertainty in predicting each token is 'compressed' in a sense
 to decompress this, we can take the exponential of cross entropy to derive a rough measure of the amount of tokens the model is choosing from on average
 we call this perplexity - we take the average perplexity over a sliding window of a dataset to get a interpretable number describing how certain the model is (or how perplexed it is)
 
-## optimizers
+### optimizers
 
-### stochastic gradient descent
+#### stochastic gradient descent
 
 let's use a 2 parameter example: we have a parameter x and y, each corresponding to an axis
 and the loss surface is some value z for each of these parameters x,y
@@ -260,14 +260,14 @@ the size of the steps is determined by the learning rate of the function
 but mathmatically we're literally just updating each parameter by the learning rate multiplied by the gradient with respect to the training batch
 there's a little bit of variance at each step, as each step is some random 'batch' of the full dataset, but it's proven to converge for a correct choice of learning rate
 
-### stochastic gradient descent with momentum
+#### stochastic gradient descent with momentum
 
 stochastic gradient descent works, but is a little slow
 the man on the loss surface may be taking multiple steps in the same direction, without taking advantage of the most recent gradients that he felt out
 compare this with a bowling ball. the bowling ball carries inertia and momentum from the previous movements made, and reaches the surface's minima faster as a result
 so we add in a exponential moving average of the previous gradients to add to each of our updates
 
-### adam
+#### adam
 
 in our examples so far, we've covered the optimization of a 2 parameter model
 this is less obvious in our example, but it's actually not clear that each parameter should get an equivalent learning rate
@@ -278,9 +278,9 @@ while, as before, parameters with a high average get bigger steps to keep using 
 parameters with high variance/squared mean should probably get smaller updates, since its not really clear that the terrain is smooth/stable
 as a side note, the initial values of mean/squared mean will be 0 when initialized, so we add a bias correction mechanism that incorporates time step to account for this
 
-## tokenization
+### tokenization
 
-### byte pair encoding
+#### byte pair encoding
 
 our model unfortunately does not have the ability to take in raw strings, as words are not math
 you may think 'oh lets just take the ascii/unicode value of each character' but there are some problems with this
@@ -299,15 +299,15 @@ now, we can go back through our data and find the next most common pair of bytes
 repeatedly applying this process until we get to some desired vocab_size, or sufficient compression, we can efficiently represent some training data
 this is known as byte pair encoding. the current codebase implements a rudimentary/slow version of it, but theres a lot of room for optimization in the future
 
-## positional encoding
+### positional encoding
 
-### gpt-2
+#### gpt-2
 
 our gpt2 model learns how to distinguish positions with a learned embedding matrix
 we simply add the matrix that we got from taking the dot product of our tokens and our token embedding matrix
 to a learnable positional embedding matrix, that was of size (context_len, embed_dim), taking just the slice up to seq_len (pos_embed[:seq_len])
 
-### rotary positional encoding (RoPE)
+#### rotary positional encoding (RoPE)
 
 while the gpt-2 way of doing positional encoding was simple
 it was unfortunately flawed
@@ -364,7 +364,7 @@ remember this only depends on embed_dim and the seq_len so we usually precompute
 then we extract back the real/imaginary parts of the vectors with our numerical computing library functions
 and concatenate the vector back from (..., 2) back to how it was before
 
-### scaled rope
+#### scaled rope
 
 rope is pretty great for encoding positional information using relative distance, as we just discussed
 but the frequency values are bounded by the context length of the initial pretraining parameters - how will we handle longer inputs?

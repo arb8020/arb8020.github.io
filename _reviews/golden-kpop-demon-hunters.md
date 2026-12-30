@@ -1,8 +1,10 @@
 ---
 layout: review
-title: "golden - kpop demon hunters"
+title: "golden"
+creator: "kpop demon hunters"
 slug: golden-kpop-demon-hunters
 category: song
+source_url: "https://music.apple.com/us/album/golden/1837843433?i=1837843445"
 ---
 
 apparently same person as the songwriter/producer as psycho?

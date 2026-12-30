@@ -1,0 +1,75 @@
+.contents .drafts { color: #973f55; }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: clamp(300px, 40vh, 388px);
+    background: var(--color-surface);
+    border: 1px solid #dcd7cd;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--color-edge);
+    color: var(--color-muted);
+    font: 11px/1.4 var(--font-mono);
+    padding: 10px 16px;
+}
+.card-head span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-head span:last-child { color: var(--color-accent); white-space: nowrap; }
+.card-head:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.card a:focus-visible { outline-offset: -3px; }
+.card h3:first-child {
+    font: 400 24px/1.17 var(--font-title);
+    margin: 0 0 15px;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+}
+.window {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-faint) transparent;
+    mask-image: linear-gradient(black calc(100% - 42px), transparent);
+}
+.prose {
+    padding: 16px 18px 20px;
+    font: 14px/1.58 var(--font-body);
+    overflow-wrap: anywhere;
+}
+.prose:focus-visible { outline-offset: -3px; }
+.prose p, .prose .stanza { margin: 0 0 14px; }
+.prose h2 { font: 600 16px/1.3 var(--font-body); margin: 22px 0 10px; }
+.prose h3:not(:first-child) { font: 600 16px/1.3 var(--font-title); }
+.prose h3 a:hover { color: var(--color-accent); }
+.prose :is(p, li, blockquote) a { text-decoration: underline; text-underline-offset: 3px; color: var(--color-accent); }
+.prose img, .prose video { display: block; max-width: 100%; }
+.prose video { background: #21201d; }
+.prose blockquote { margin: 0 0 14px; padding-left: 12px; border-left: 2px solid var(--color-edge); }
+.prose pre, .prose table { display: block; overflow: auto; max-width: 100%; font-size: 12px; }
+.prose ul, .prose ol { padding-left: 18px; }
+.prose code { font: 12px/1.55 var(--font-mono); }
+.prose pre { padding: 9px; background: var(--color-bg); }
+.prose td, .prose th { padding: 3px 8px; white-space: nowrap; text-align: start; }
+.embedded iframe {
+    display: block;
+    border: 0;
+    width: 115%;
+    height: 115%;
+    transform: scale(.87);
+    transform-origin: top left;
+    pointer-events: none;
+}
+.card:is(.reading, :focus-within) .window, .window.at-end { mask-image: none; }
+.card:is(.reading, :focus-within) .prose { overflow-y: auto; }
+.card:is(.reading, :focus-within) iframe { pointer-events: auto; }
+.card:is(.reading, :focus-within, :hover) { border-color: var(--color-faint); }
+.game { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.game h3:first-child { margin: 16px 18px 15px; }
+.game img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }

@@ -5,8 +5,6 @@ date: 2025-09-28
 slug: webscraping-monads
 ---
 
-### chaining error-prone steps: webscraping and monads
-
 a lot of code starts out pretty clean, and then ends up looking like a soup of defensive programming and try/except blocks. 
 
 i'm going to try to illustrate how monads fall out as a clean solution to this problem, without any category theory or other math jargon

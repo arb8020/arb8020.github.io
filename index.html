@@ -1,104 +1,41 @@
 ---
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>arb8020</title>
-    <style>
-        body {
-            font-family: 'Menlo', 'Courier New', monospace;
-            line-height: 1.4;
-            margin: 0;
-            padding: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: #f5f5f5;
-        }
-        h1, h2 {
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        a {
-            color: #000;
-            text-decoration: underline;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-            margin-top: 5px;
-        }
-        li {
-            margin-bottom: 5px;
-        }
-        li::before {
-            content: "- ";
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if site.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    <title>{% if site.preview %}preview · {% endif %}chiraag balu</title>
+    <meta name="description" content="Writing, research notes, games and impressions by Chiraag Balu.">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/cards.css' | relative_url }}">
+    <script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/home.js' | relative_url }}"></script>
 </head>
-<body>
-    <h1>arb8020</h1>
-    
-    <p><a href="https://x.com/arb8020">x.com/arb8020</a></p>
-    
-    <p>brief description coming soon.</p>
-    
-    <h2>essays</h2>
-    <ul>
-        {% assign essays = site.posts | where: "category", "essay" %}
-        {% for post in essays %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> ({{ post.date | date: "%Y-%m-%d" }})</li>
-        {% endfor %}
-    </ul>
+<body id="top">
+    <header class="sidebar">
+        {% include identity.html %}
+        <nav class="contents" aria-label="Contents">
+            {% for shelf in site.data.shelves %}
+            <a href="#{{ shelf.id }}">{{ shelf.title | escape }}</a>
+            {% endfor %}
+            <a href="{{ '/impressions/' | relative_url }}" title="my notes on other people’s work">impressions <span aria-hidden="true">→</span></a>
+            {% if site.preview %}<a class="drafts" href="{{ '/drafts/' | relative_url }}">unfinished <span aria-hidden="true">→</span></a>{% endif %}
+            <a class="archive" href="{{ '/archive/' | relative_url }}" title="all my writing and projects">archive <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
 
-    <h2>december writing</h2>
-    <ul>
-        <li><a href="{{ '/december-writing/' | relative_url }}">december 2026 series</a></li>
-    </ul>
+    <main>
+        {% include shelves.html %}
+    </main>
 
-    <h2>stories</h2>
-    <ul>
-        {% assign stories = site.posts | where: "category", "story" %}
-        {% for post in stories %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> ({{ post.date | date: "%Y-%m-%d" }})</li>
-        {% endfor %}
-    </ul>
-
-    <h2>poems</h2>
-    <ul>
-        {% assign poems = site.posts | where: "category", "poem" %}
-        {% for post in poems %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-        {% endfor %}
-    </ul>
-
-    <h2>collections</h2>
-    <ul>
-        {% assign collections = site.posts | where: "category", "collection" %}
-        {% for post in collections %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-        {% endfor %}
-        <li><a href="/reviews/">reviews</a> (songs, anime, movies)</li>
-    </ul>
-
-    <h2>research notes</h2>
-    <ul>
-        <li><a href="https://chiraag-leviathan.chiraagbalu.workers.dev/notes/state-spaces/">exploring state spaces</a> (work in progress)</li>
-        {% for note in site.research-notes %}
-        <li><a href="{{ note.url | relative_url }}">{{ note.title }}</a> ({{ note.date | date: "%Y-%m-%d" }})</li>
-        {% endfor %}
-    </ul>
-
-    <h2>stuff i've made</h2>
-    <ul>
-        <li><a href="https://chiraag-arcade.chiraagbalu.workers.dev/">arcade</a> (small games)</li>
-        <li><a href="/pokemon-soundscape/">Pokemon encounter soundscape</a></li>
-        <li><a href="https://github.com/arb8020/optimizing-matmul-exercises">INTERACTIVE: CUDA matmul optimization</a></li>
-    </ul>
-
-    <!-- drafts hidden from homepage, still accessible at /drafts/:slug/ -->
+    <template id="shelf-controls">
+        <div class="shelf-controls">
+            <button type="button" aria-label="Previous card">←</button>
+            <button type="button" aria-label="Next card">→</button>
+        </div>
+    </template>
 </body>
 </html>

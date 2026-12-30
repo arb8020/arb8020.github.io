@@ -19,7 +19,7 @@ i think they're a great format because:
 
 (related: i would never pass up a chance to recommend reading <https://www.henrikkarlsson.xyz/p/unfolding> and <https://www.visakanv.com/blog/do100things/>)
 
-### what is a 30 day challenge?
+## what is a 30 day challenge?
 
 a 30 day challenge consists of
 1. unit of work/end goal
@@ -28,7 +28,7 @@ a 30 day challenge consists of
 
 examples below:
 
-#### didn't work out, no hard feelings
+### didn't work out, no hard feelings
 
 i despised running. when my friends called to recruit me to run a half marathon with them they came ready with lots of ammo to try to convince me. to their surprise i agreed with little resistance, but only on the personal condition that i could quit and never have to run again if i did it.
 
@@ -45,7 +45,7 @@ specifics:
 
 (less traditional 30 day challenge that is still a clear bounded experiment)
 
-#### successful integration
+### successful integration
 
 cooking one dish a day for 30 days was daunting at first, but i had always loved watching cooking shows and learning about cooking. being able to finally put it into practice showed me that it actually slotted into my life very comfortably. the hobby felt like putting on a glove fit just to my hands. i finally had enough reps of executing on recipes or ideas to read a recipe, watch a video, or even look at a dish on a menu and think 'i could make that'.
 
@@ -58,7 +58,7 @@ specifics:
 
 (this is a more 'traditional' 30 day challenge)
 
-### join me
+## join me
 
 what's something you've been eyeing but haven't yet asked out? doesn't have to be writing!
 

@@ -1,0 +1,33 @@
+main { max-width: 910px; }
+section { margin-top: 36px; }
+h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 10px;
+    font: 400 24px/1.2 var(--font-title);
+    letter-spacing: -.015em;
+}
+h3 a { color: var(--color-accent); font: 14px var(--font-body); letter-spacing: 0; }
+section > a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px 24px;
+    padding-block: 12px;
+    border-top: 1px solid var(--color-edge);
+    line-height: 1.4;
+}
+section > a:last-child { border-bottom: 1px solid var(--color-edge); }
+section > a span { flex: 1; }
+section > a:hover span { color: var(--color-accent); }
+section > a:hover span, h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+time, small { color: var(--color-muted); font: 12px/1.4 var(--font-mono); }
+@media (min-width: 821px) {
+    .contents a:first-child { margin-bottom: 16px; }
+}
+@container (max-width: 620px) {
+    section > a { flex-wrap: wrap; gap: 4px 12px; }
+    section > a span { flex: 0 0 100%; }
+    h3 { font-size: 22px; }
+    h3 a { font-size: 13px; }
+}

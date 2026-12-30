@@ -1,0 +1,11 @@
+<div class="identity">
+    <a class="cat" href="{% if page.url == '/' %}#top{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="{% if page.url == '/' %}Back to top{% else %}Back to home{% endif %}">
+        <span><img src="{{ '/assets/cat.png' | relative_url }}" alt="A cat drinking a pink Monster"></span>
+        <em aria-hidden="true">*glug glug*</em>
+    </a>
+    <div>
+        <h1>chiraag balu</h1>
+        {% if site.preview %}<small class="local">local preview</small>{% endif %}
+        <a class="handle" href="https://x.com/arb8020">@arb8020 <span aria-hidden="true">↗</span></a>
+    </div>
+</div>

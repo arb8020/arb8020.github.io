@@ -1,0 +1,9 @@
+_site/
+_preview/
+_draft-posts/
+node_modules/
+.wrangler/
+.jekyll-cache/
+.bundle/
+Gemfile.lock
+vendor/

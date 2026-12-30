@@ -3,9 +3,8 @@ layout: review
 title: "ao no sumika"
 slug: ao-no-sumika
 category: song
+source_url: "https://www.youtube.com/watch?v=YY6huNJytxc"
 ---
-
-https://www.youtube.com/watch?v=YY6huNJytxc&list=RDYY6huNJytxc&start_radio=1
 
 this song made me cry before i even knew what it was about. probably some heavy lifting from the show in that regard but something about the emotion in the song and the melody and the backing track was just so clearly about this fractured relationship between two people who used to be best friends. it reminds me of all the people i've grown apart from, albeit often times less dramatically than gojo/geto. the key repeated line at the climax happens right when we see the visual of half geto half gojo. i think its kind of meant to be the most positive way to look at it. blue still lives. the 'blue' of their relationship stays pure and alive, even if they aren't friends anymore. 
 
